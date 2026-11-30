@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murni Rashid · Takaful Ikhlas — DRAF A (Corporate)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10241f;--muted:#5a6b65;--paper:#ffffff;--bg:#f4f8f6;--line:#e2ebe7;--accent:#0e8a72;--accent-dark:#0a6b59;--gold:#b98a2f;--radius:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+.draft{background:#7a2e2e;color:#fff;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;padding:7px 12px}
+.topbar{background:var(--accent-dark);color:#eaf6f1;font-size:13.5px}
+.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.navlinks{display:flex;gap:4px;font-size:15px;font-weight:500;color:var(--muted)}
+.navlinks a{padding:9px 14px;border-radius:8px}
+.navlinks a:hover{background:#eef4f1;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-weight:700;padding:14px 24px;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.green{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(14,138,114,.28)}
+.btn.wa{background:#25d366;color:#04240f}
+.btn.outline{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.wa svg{width:20px;height:20px}
+.hero{background:var(--paper);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:56px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--accent-dark);letter-spacing:.02em;text-transform:uppercase}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--accent)}
+h1{font-size:clamp(30px,3.6vw,44px);line-height:1.12;letter-spacing:-.02em;margin:16px 0 14px;font-weight:800}
+h1 em{font-style:normal;color:var(--accent-dark)}
+.lead{color:var(--muted);font-size:17px;max-width:520px;margin:0 0 26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:22px;margin-top:28px;flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.photo{aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,#dbe9e4,#b9d4cb);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#3f5c54;font-weight:600;border:1px solid var(--line)}
+.photo .initials{font-size:44px;font-weight:800;color:#0e8a72}
+.photo small{font-size:12.5px;opacity:.75}
+.section{padding:56px 0}
+.section-head{max-width:680px;margin:0 0 34px}
+.kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--accent-dark)}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 8px;font-weight:800}
+.section-head p{color:var(--muted);font-size:16.5px;margin:0}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.benefit{background:var(--paper);padding:28px 26px}
+.benefit .num{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.benefit .num small{font-size:16px;color:var(--muted);font-weight:600}
+.benefit p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.priceband{background:var(--accent-dark);color:#eaf6f1;border-radius:var(--radius);padding:34px 36px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.priceband .num{font-size:clamp(38px,5vw,56px);font-weight:800;letter-spacing:-.02em}
+.priceband .num small{font-size:18px;font-weight:600;opacity:.85}
+.priceband p{margin:6px 0 0;opacity:.9;font-size:15px}
+table.pkg{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:15px}
+table.pkg th,table.pkg td{text-align:left;padding:15px 18px;border-bottom:1px solid var(--line)}
+table.pkg thead th{background:#eef4f1;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+table.pkg tbody tr:last-child td{border-bottom:none}
+table.pkg td:first-child{font-weight:700}
+.faq details{border-bottom:1px solid var(--line);background:var(--paper)}
+.faq summary{list-style:none;cursor:pointer;padding:18px 4px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:"+";font-size:22px;color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 4px 20px;color:var(--muted);font-size:15.5px}
+.disclaimer{background:#eef4f1;border-top:1px solid var(--line);padding:40px 0 60px;font-size:13.5px;color:var(--muted)}
+.wa-float{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25d366;color:#04240f;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50}
+.wa-float svg{width:28px;height:28px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding:40px 0}.photo{order:-1;aspect-ratio:16/10}.benefits{grid-template-columns:1fr}.priceband{grid-template-columns:1fr}.navlinks{display:none}}
+</style>
+</head>
+<body>
+<div class="draft">DRAF — BELUM DILULUSKAN TAKAFUL IKHLAS · BUKAN UNTUK PENERBITAN</div>
+<div class="topbar"><div class="wrap">
+  <span>✓ Ejen Takaful Ikhlas berdaftar · Kod ejen: [KOD EJEN]</span>
+  <span>Manfaat yang layak dilindungi PIDM</span>
+</div></div>
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="logo">IK</span> KAMI 1' · Takaful Ikhlas</div>
+    <nav class="navlinks"><a href="#manfaat">Manfaat</a><a href="#sumbangan">Sumbangan</a><a href="#pakej">Pakej</a><a href="#faq">FAQ</a></nav>
+    <a class="btn wa" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tanya%20pasal%20takaful."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Perlindungan Takaful Ikhlas</span>
+    <h1>Lindungi keluarga anda. <em>Tanpa risau kos hospital.</em></h1>
+    <p class="lead">Saya Murni Rashid, ejen Takaful Ikhlas. Saya bantu anda pilih pelan perlindungan &amp; simpanan yang betul-betul sesuai — bukan sekadar jual.</p>
+    <div class="hero-actions">
+      <a class="btn green" href="#quote">Minta Sebut Harga</a>
+      <a class="btn outline" href="#pakej">Lihat Pakej</a>
+    </div>
+    <div class="trust"><span><i class="dot"></i>Konsultasi percuma</span><span><i class="dot"></i>Tanpa paksa</span><span><i class="dot"></i>Jawab WhatsApp</span></div>
+  </div>
+  <div class="photo"><span class="initials">MR</span>Murni Rashid<small>Gambar Murni (nanti)</small></div>
+</div></section>
+
+<section class="section" id="manfaat"><div class="wrap">
+  <div class="section-head"><span class="kicker">IKHLAS Bersama + IKHLAS Medik</span>
+  <h2>Perlindungan hospital yang jelas</h2>
+  <p>IKHLAS Bersama ialah takaful endowmen. IKHLAS Medik menambah perlindungan hospital.</p></div>
+  <div class="benefits">
+    <div class="benefit"><div class="num">RM250k<small> setahun</small></div><p>Had tahunan keseluruhan medik</p></div>
+    <div class="benefit"><div class="num">RM150<small> / hari</small></div><p>Bilik &amp; penginapan hospital</p></div>
+    <div class="benefit"><div class="num">Tiada<small> had</small></div><p>Had seumur hidup tidak terpakai</p></div>
+    <div class="benefit"><div class="num">Tanpa<small> tunai</small></div><p>Bayaran terus ke hospital</p></div>
+    <div class="benefit"><div class="num">RM500<small> deduktibel</small></div><p>Anda tanggung RM500 pertama setiap tahun sijil</p></div>
+    <div class="benefit"><div class="num">Umur 80<small>*</small></div><p>Tempoh perlindungan medik</p></div>
+  </div>
+</div></section>
+
+<section class="section" id="sumbangan"><div class="wrap">
+  <div class="priceband">
+    <div>
+      <div class="num">RM155<small> sebulan</small></div>
+      <p>RM1,860 setahun. <strong>Ilustrasi sahaja</strong> — sumbangan sebenar bergantung pada umur, jantina, pekerjaan dan pelan yang dipilih. Pembaharuan medik dijamin, tetapi kadar sumbangan takaful tidak dijamin.</p>
+    </div>
+    <a class="btn wa" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tahu%20anggaran%20sumbangan%20untuk%20umur%20saya.">Dapatkan anggaran saya</a>
+  </div>
+</div></section>
+
+<section class="section" id="pakej"><div class="wrap">
+  <div class="section-head"><span class="kicker">Pakej lain</span><h2>Perlindungan &amp; simpanan lain</h2>
+  <p>Tertakluk pada terma dan syarat sijil.</p></div>
+  <table class="pkg">
+    <thead><tr><th>Pakej</th><th>Perlindungan utama</th></tr></thead>
+    <tbody>
+      <tr><td>IKHLAS Dariku · Hibah</td><td>Bantuan kewangan segera 10% (sehingga RM20,000); baki dibayar kepada waris. Umur 30 hari–70 tahun.</td></tr>
+      <tr><td>IKHLAS Personal Accident</td><td>Kematian/hilang upaya akibat kemalangan dari RM10,000; perubatan sehingga RM3,000. Umur 18–65 tahun.</td></tr>
+      <tr><td>IKHLAS Impianku · Simpanan</td><td>Manfaat Impian setiap 2 tahun + 100% jumlah perlindungan bila matang. Umur 30 hari–60 tahun.</td></tr>
+      <tr><td>IKHLAS Savings Prime · Simpanan</td><td>Simpanan berkala dengan perlindungan kematian/TPD dari RM10,000. Umur 30 hari–60 tahun.</td></tr>
+    </tbody>
+  </table>
+  <p style="font-size:15px;color:var(--muted);margin-top:18px">➕ Penyakit kritikal boleh ditambah sebagai <strong>rider</strong> di bawah pelan tertentu — tanya Murni.</p>
+</div></section>
+
+<section class="section" id="quote"><div class="wrap">
+  <div class="section-head"><span class="kicker">Minta sebut harga</span><h2>WhatsApp Murni terus</h2>
+  <p>Tekan butang, WhatsApp terbuka dengan mesej siap. Anda semak dan hantar sendiri.</p></div>
+  <a class="btn green" style="font-size:17px;padding:16px 30px" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20minta%20sebut%20harga%20takaful.%20Nama%3A%20%0AUmur%3A%20%0APekerjaan%3A%20">Minta sebut harga sekarang</a>
+</div></section>
+
+<section class="section" id="faq"><div class="wrap">
+  <div class="section-head"><span class="kicker">Soalan lazim</span><h2>Yang orang selalu tanya</h2></div>
+  <div class="faq">
+    <details open><summary>Apa maksud deduktibel RM500?</summary><div class="a">Anda tanggung RM500 pertama setiap tahun sijil. Selebihnya dilindungi sehingga had yang berkaitan.</div></details>
+    <details><summary>Boleh batalkan selepas daftar?</summary><div class="a">Boleh, dalam tempoh bertenang 15 hari. Selepas itu anda boleh serahkan sijil secara bertulis dan terima amaun dalam PIF (jika ada).</div></details>
+    <details><summary>Ada yuran lain?</summary><div class="a">Antaranya yuran wakalah 6.9%, caj sijil RM4–RM5 sebulan, dan yuran lain seperti dalam helaian produk. Minta salinan daripada Murni.</div></details>
+    <details><summary>Adakah manfaat dilindungi PIDM?</summary><div class="a">Manfaat yang layak dilindungi PIDM sehingga had. Rujuk TIPS PIDM atau www.pidm.gov.my.</div></details>
+  </div>
+</div></section>
+
+<footer class="disclaimer"><div class="wrap">
+  <strong>Penting:</strong> Maklumat di laman ini ialah ilustrasi umum sahaja, bukan nasihat kewangan. Sumbangan sebenar bergantung pada umur, jantina, pekerjaan dan pelan. Tertakluk kepada terma &amp; syarat sijil. Perlindungan medik bermula 30 hari selepas tarikh kuat kuasa. Penyakit sedia ada tidak dilindungi melainkan diterima. Manfaat yang layak dilindungi PIDM sehingga had — rujuk TIPS PIDM atau www.pidm.gov.my.
+  <br><br>DRAF — belum mendapat kelulusan Takaful Ikhlas. Ejen: Murni Rashid · Kod ejen: [KOD EJEN] · WhatsApp +60 17-847 3527
+</div></footer>
+<a class="wa-float" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tanya%20pasal%20takaful."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 14.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg></a>
+</body>
+</html>
