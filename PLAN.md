@@ -26,8 +26,8 @@ Produk = **laman profil ejen + editor ringkas** (macam website builder khas untu
 - Free trial 14 hari (optional).
 
 ## Domain
-- Daftar domain utama: **lindung-diri.my** (domain .my, ~RM50–80/tahun).
-- Setiap ejen dapat **subdomain di depan**: `nama.lindung-diri.my` (contoh `wada.lindung-diri.my`, `murni.lindung-diri.my`).
+- Daftar domain utama: **lindung-diri.today** (dah dibeli).
+- Setiap ejen dapat **subdomain di depan**: `nama.lindung-diri.today` (contoh `wada.lindung-diri.today`, `murni.lindung-diri.today`).
 - Proses: ejen daftar → pilih nama → sistem buat subdomain → render laman profil ejen ke subdomain tu.
 
 ## Tech stack
