@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="Ilustrasi hospital dan perlindungan">
+  <rect width="760" height="320" fill="#0c2860"/>
+  <circle cx="640" cy="60" r="150" fill="#12408f" opacity=".6"/>
+  <circle cx="90" cy="300" r="130" fill="#12408f" opacity=".45"/>
+  <rect x="0" y="266" width="760" height="54" fill="#071a3d"/>
+  <!-- hospital -->
+  <rect x="250" y="92" width="260" height="174" rx="8" fill="#f4f2ec"/>
+  <rect x="190" y="150" width="70" height="116" rx="6" fill="#dfe5f3"/>
+  <rect x="500" y="150" width="70" height="116" rx="6" fill="#dfe5f3"/>
+  <rect x="350" y="52" width="60" height="60" rx="12" fill="#e8b54a"/>
+  <path d="M372 64h16v10h10v16h-10v10h-16V90h-10V74h10z" fill="#fff"/>
+  <g fill="#12408f">
+    <rect x="274" y="130" width="38" height="30" rx="5"/><rect x="330" y="130" width="38" height="30" rx="5"/><rect x="392" y="130" width="38" height="30" rx="5"/><rect x="448" y="130" width="38" height="30" rx="5"/>
+    <rect x="274" y="178" width="38" height="30" rx="5"/><rect x="448" y="178" width="38" height="30" rx="5"/>
+    <rect x="206" y="168" width="38" height="28" rx="5"/><rect x="516" y="168" width="38" height="28" rx="5"/>
+  </g>
+  <rect x="346" y="202" width="68" height="64" rx="6" fill="#071a3d"/>
+  <path d="M380 202v64" stroke="#f4f2ec" stroke-width="3"/>
+  <!-- shield -->
+  <path d="M636 120l54 20v46c0 38-23 62-54 74-31-12-54-36-54-74v-46z" fill="#e8b54a"/>
+  <path d="M610 188l19 19 35-38" fill="none" stroke="#071a3d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- heart -->
+  <path d="M112 196c-30-22-48-39-48-62a27 27 0 0 1 48-17 27 27 0 0 1 48 17c0 23-18 40-48 62z" fill="#ff8a8a"/>
+  <path d="M72 144h24l9-17 15 34 10-17h24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- trees -->
+  <circle cx="168" cy="244" r="20" fill="#2f9e6e"/><circle cx="592" cy="252" r="14" fill="#2f9e6e"/>
+</svg>
