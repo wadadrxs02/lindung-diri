@@ -1,274 +1,3636 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Murni Rashid · Ejen Takaful Ikhlas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6faf8;--paper:#ffffff;--ink:#10241f;--muted:#5a6b65;--line:#e2ebe7;--green:#0e8a72;--green-dark:#0a6b59;--terra:#c96f4a;--gold:#b98a2f;--teal:#0ea5a4;--blue:#2563eb;--purple:#8b5cf6;--wa:#25d366;--radius:16px}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
-.draft{background:#7a2e2e;color:#fff;text-align:center;font-size:13px;font-weight:600;letter-spacing:.04em;padding:7px 12px}
-.topbar{background:linear-gradient(90deg,var(--green-dark),var(--teal));color:#eaf6f1;font-size:13.5px}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
-.topbar b{font-weight:700}
-header{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:40}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
-.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
-.navlinks{display:flex;gap:4px;font-size:15px;font-weight:500;color:var(--muted)}
-.navlinks a{padding:9px 13px;border-radius:8px}
-.navlinks a:hover{background:#eef4f1;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font:inherit;font-weight:700;padding:14px 24px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn.green{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;box-shadow:0 8px 22px rgba(14,138,114,.28)}
-.btn.wa{background:var(--wa);color:#04240f}
-.btn svg{width:20px;height:20px}
-.hero{background:linear-gradient(180deg,#fbf6ee 0,#f6faf8 100%);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center;padding:56px 0}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--green-dark);letter-spacing:.02em;text-transform:uppercase}
-.eyebrow::before{content:"";width:28px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--teal))}
-h1{font-family:"Lora",serif;font-size:clamp(30px,3.8vw,46px);line-height:1.12;letter-spacing:-.01em;margin:14px 0 14px;font-weight:600}
-h1 em{font-style:italic;color:var(--terra)}
-.greet{color:var(--green);font-weight:700;font-size:15px;margin:0}
-.lead{color:var(--muted);font-size:17px;max-width:520px;margin:0 0 26px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.trust{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.trust span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;border-radius:999px;padding:7px 13px;background:var(--paper);border:1px solid var(--line)}
-.trust .ck{color:var(--green);font-weight:800}
-.photo{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:20px;background:linear-gradient(160deg,#f3e3d3,#e4cbb2);border:1px solid var(--line);box-shadow:0 20px 50px rgba(16,36,31,.12)}
-.photo .badge{position:absolute;left:14px;bottom:14px;right:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
-.section{padding:52px 0}
-.section-head{max-width:720px;margin:0 0 32px}
-.kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green-dark)}
-h2{font-family:"Lora",serif;font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:10px 0 8px;font-weight:600}
-.section-head p{color:var(--muted);font-size:16.5px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{border-radius:var(--radius);padding:24px 22px;color:#fff;position:relative;overflow:hidden}
-.stat .ico{font-size:28px;line-height:1}
-.stat .num{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:14px;line-height:1}
-.stat .num small{font-size:15px;font-weight:600;opacity:.9}
-.stat p{margin:6px 0 0;font-size:14px;opacity:.92}
-.stat.g{background:linear-gradient(135deg,#0e8a72,#0ea5a4)}
-.stat.t{background:linear-gradient(135deg,#c96f4a,#d98a5f)}
-.stat.gold{background:linear-gradient(135deg,#b98a2f,#d3a944)}
-.stat.b{background:linear-gradient(135deg,#2563eb,#0ea5a4)}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.benefit{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
-.benefit .tile{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-.benefit .num{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
-.benefit .num small{font-size:14px;color:var(--muted);font-weight:600}
-.benefit p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
-.tile.g{background:#e3f2ec;color:var(--green)}.tile.t{background:#fbe9e1;color:var(--terra)}.tile.gold{background:#f6ecd6;color:var(--gold)}.tile.b{background:#e4edfd;color:var(--blue)}.tile.p{background:#efe9fc;color:var(--purple)}.tile.te{background:#dff3f2;color:var(--teal)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.step{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
-.step .n{width:40px;height:40px;border-radius:12px;color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;margin-bottom:16px}
-.step .ico{font-size:26px;line-height:1}
-.step h3{font-family:"Lora",serif;font-size:18px;margin:10px 0 6px}
-.step p{color:var(--muted);font-size:14px;margin:0}
-.quoteform{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
-.quoteform .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-.quoteform label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
-.quoteform input,.quoteform select{width:100%;font:inherit;font-size:15.5px;padding:13px 14px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink)}
-.quoteform input:focus,.quoteform select:focus{outline:2px solid var(--green);outline-offset:1px}
-.quoteform .hint{font-size:12.5px;color:var(--muted);margin-top:12px}
-.story{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--terra);border-radius:var(--radius);padding:32px 34px;font-size:16.5px;color:#4a3d30;max-width:780px}
-.story p{margin:0 0 14px}
-.story p:last-child{margin:0}
-.artikel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.post{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px;display:flex;flex-direction:column}
-.post .cat{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
-.post h3{font-family:"Lora",serif;font-size:17px;margin:0 0 8px;line-height:1.3}
-.post p{color:var(--muted);font-size:14px;margin:0;flex:1}
-.post .more{margin-top:14px;font-size:13.5px;font-weight:700;color:var(--green)}
-.post.c-g .cat{color:var(--green)}.post.c-t .cat{color:var(--terra)}.post.c-b .cat{color:var(--blue)}
-.pkgs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.pkg{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;border-top:3px solid var(--line)}
-.pkg .ico{font-size:28px;line-height:1}
-.pkg .name{font-family:"Lora",serif;font-weight:600;font-size:17px;margin-top:12px}
-.pkg .tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
-.pkg p{color:var(--muted);font-size:14px;margin:12px 0 0}
-.pkg.g{border-top-color:var(--green)}.pkg.g .tag{color:var(--green)}
-.pkg.t{border-top-color:var(--terra)}.pkg.t .tag{color:var(--terra)}
-.pkg.gold{border-top-color:var(--gold)}.pkg.gold .tag{color:var(--gold)}
-.pkg.b{border-top-color:var(--blue)}.pkg.b .tag{color:var(--blue)}
-.faq details{border-bottom:1px solid var(--line);background:var(--paper)}
-.faq summary{list-style:none;cursor:pointer;padding:18px 4px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.faq summary::after{content:"+";font-size:22px;color:var(--green)}
-.faq details[open] summary::after{content:"–"}
-.faq .a{padding:0 4px 20px;color:var(--muted);font-size:15.5px}
-.cta-final{background:linear-gradient(120deg,var(--terra),#d98a5f 50%,var(--gold));color:#fff;border-radius:var(--radius);padding:44px 36px;text-align:center}
-.cta-final h2{color:#fff;margin:0 0 8px}
-.cta-final p{opacity:.95;font-size:16px;margin:0 0 26px}
-.disclaimer{border-top:1px solid var(--line);padding:40px 0 24px;font-size:13.5px;color:var(--muted);background:var(--paper)}
-.adminlink{text-align:center;padding:0 0 56px;font-size:13px;color:var(--muted)}
-.adminlink a{color:var(--green);font-weight:700}
-.wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#04240f;display:grid;place-items:center;box-shadow:0 12px 34px rgba(0,0,0,.25);z-index:50}
-.wa-float svg{width:30px;height:30px}
-.ctabar{display:none;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;gap:10px;z-index:49}
-.ctabar .btn{flex:1}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding:40px 0}.photo{order:-1;max-width:360px}.stats{grid-template-columns:1fr 1fr}.benefits{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.artikel{grid-template-columns:1fr}.pkgs{grid-template-columns:1fr 1fr}.quoteform .row{grid-template-columns:1fr}.navlinks{display:none}}
-@media(max-width:560px){.stats{grid-template-columns:1fr}.benefits{grid-template-columns:1fr}.pkgs{grid-template-columns:1fr}.wa-float{display:none}.ctabar{display:flex}body{padding-bottom:74px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murni Rashid · Perunding Takaful Ikhlas Berdaftar</title>
+  <meta name="description" content="Murni Rashid (Kod Ejen FG1016295) — Perunding Takaful Ikhlas berdaftar. Konsultasi percuma, jujur dan tanpa paksaan untuk kad perubatan, hibah, kemalangan diri dan simpanan keluarga anda.">
+  <meta name="theme-color" content="#0B5D4B">
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Murni Rashid · Perunding Takaful Ikhlas">
+  <meta property="og:description" content="Lindungi keluarga anda dengan pelan yang benar-benar sesuai. Konsultasi percuma, telus dan tanpa paksaan bersama ejen berdaftar FG1016295.">
+  <meta property="og:image" content="https://wadadrxs02.github.io/lindung-diri/assets/murni.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B5D4B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='28' fill='%23F6E7C8'%3EIK%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --bg-warm: #F3EFE7;
+      --surface: #FFFFFF;
+      --surface-soft: #F7F9F8;
+
+      --emerald: #0B5D4B;
+      --emerald-deep: #073E32;
+      --emerald-mid: #0F7660;
+      --emerald-tint: #EAF4F0;
+
+      --navy: #14273E;
+      --navy-soft: #233B57;
+
+      --gold: #B98738;
+      --gold-light: #DFB76B;
+      --gold-tint: #FBF4E6;
+
+      --ink: #12211D;
+      --ink-soft: #43554F;
+      --muted: #667872;
+      --line: #E5E1D8;
+      --line-soft: #ECE9E2;
+
+      --wa: #1F9D55;
+      --wa-bright: #25D366;
+      --wa-hover: #188246;
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+
+      --shadow-sm: 0 2px 10px rgba(18, 33, 29, 0.04);
+      --shadow-md: 0 12px 32px rgba(18, 33, 29, 0.08);
+      --shadow-lg: 0 24px 56px rgba(11, 62, 50, 0.14);
+
+      --font-serif: "Fraunces", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+      --max-w: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(var(--max-w), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* ================= TOP UTILITY STRIP ================= */
+    .utility-bar {
+      background: var(--navy);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12.5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .utility-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 0;
+      flex-wrap: wrap;
+    }
+
+    .utility-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .draft-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(223, 183, 107, 0.18);
+      color: #F4D89C;
+      border: 1px solid rgba(223, 183, 107, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .utility-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .utility-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .utility-meta svg {
+      color: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    /* ================= HEADER / NAVBAR ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(250, 248, 244, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 225, 216, 0.85);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 24px rgba(18, 33, 29, 0.06);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 70px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--emerald-deep));
+      color: #F6E7C8;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(11, 93, 75, 0.24);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--emerald);
+      background: var(--emerald-tint);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(11, 93, 75, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(11, 93, 75, 0.28);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(31, 157, 85, 0.22);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(31, 157, 85, 0.28);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-tint);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 13.5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(18, 33, 29, 0.45);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(320px, 86vw);
+      height: 100%;
+      background: var(--surface);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: -12px 0 40px rgba(18, 33, 29, 0.16);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-drawer.open .drawer-panel {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-nav a {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .drawer-nav a:hover {
+      background: var(--emerald-tint);
+      color: var(--emerald);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      padding: 44px 0 64px;
+      overflow: hidden;
+      background:
+        radial-gradient(680px 420px at 88% 12%, rgba(11, 93, 75, 0.08), transparent 65%),
+        radial-gradient(520px 360px at 10% 80%, rgba(185, 135, 56, 0.09), transparent 65%),
+        linear-gradient(180deg, #F5F1E8 0%, var(--bg) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(32px, 5vw, 64px);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--emerald-tint);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-greeting {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.01em;
+      margin: 0 0 10px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(34px, 4.1vw, 52px);
+      line-height: 1.09;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--emerald);
+      font-weight: 500;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 8px;
+      background: rgba(185, 135, 56, 0.22);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin: 0 0 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, max-content));
+      gap: 10px 22px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .trust-item svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* Hero Portrait Column */
+    .hero-visual {
+      position: relative;
+      max-width: 440px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .portrait-backdrop {
+      position: absolute;
+      inset: 18px -16px -16px 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(145deg, rgba(11, 93, 75, 0.14), rgba(20, 39, 62, 0.1));
+      border: 1px solid rgba(11, 93, 75, 0.16);
+      z-index: 0;
+    }
+
+    .portrait-frame {
+      position: relative;
+      z-index: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(160deg, #E9E5DC, #D9D5CC);
+      box-shadow: var(--shadow-lg);
+      border: 4px solid #FFFFFF;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .portrait-scrim {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 36%;
+      background: linear-gradient(180deg, rgba(20, 39, 62, 0) 0%, rgba(20, 39, 62, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .portrait-badge {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(18, 33, 29, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .portrait-badge-info strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .portrait-badge-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .verified-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--emerald-tint);
+      color: var(--emerald);
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* ================= SECTION COMMON ================= */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-warm {
+      background: var(--bg-warm);
+      border-top: 1px solid var(--line-soft);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .section-head {
+      max-width: 650px;
+      margin-bottom: 42px;
+    }
+
+    .section-head.center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 10px;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    .section-head.center .kicker::before {
+      display: none;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: clamp(28px, 3.4vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 15.5px;
+    }
+
+    /* ================= SUBTLE PHOTO OVERLAY UTILITIES ================= */
+    .has-photo-overlay {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .photo-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      pointer-events: none;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .photo-veil {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ================= BENTO BENEFITS (#manfaat) — RICH & NON-EMPTY ================= */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px 24px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(11, 93, 75, 0.32);
+    }
+
+    .bento-card:hover .photo-bg {
+      transform: scale(1.04);
+    }
+
+    /* Subtle colored top accent bar + soft radial surface tint so cards never look blank */
+    .bento-card.tone-gold {
+      background: linear-gradient(165deg, #FFFFFF 55%, #FBF5E9 100%);
+      border-top: 3px solid var(--gold-light);
+    }
+
+    .bento-card.tone-emerald {
+      background: linear-gradient(165deg, #FFFFFF 55%, #EEF6F2 100%);
+      border-top: 3px solid var(--emerald);
+    }
+
+    .bento-card.tone-navy {
+      background: linear-gradient(165deg, #FFFFFF 55%, #EEF2F7 100%);
+      border-top: 3px solid var(--navy-soft);
+    }
+
+    /* Decorative subtle watermark icon in lower-right corner */
+    .bento-watermark {
+      position: absolute;
+      right: -12px;
+      bottom: 30px;
+      width: 112px;
+      height: 112px;
+      opacity: 0.055;
+      color: var(--emerald-deep);
+      pointer-events: none;
+      z-index: 0;
+      transition: transform 0.45s ease, opacity 0.35s ease;
+    }
+
+    .bento-card.tone-gold .bento-watermark {
+      color: var(--gold);
+      opacity: 0.09;
+    }
+
+    .bento-card.tone-navy .bento-watermark {
+      color: var(--navy);
+      opacity: 0.065;
+    }
+
+    .bento-card:hover .bento-watermark {
+      transform: scale(1.08) rotate(-4deg);
+      opacity: 0.11;
+    }
+
+    .bento-card > :not(.photo-bg):not(.photo-veil):not(.bento-watermark) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Subtle photo overlay for benefit cards with imagery */
+    .bento-photo .photo-bg {
+      opacity: 0.22;
+      object-position: right center;
+      filter: saturate(0.9);
+    }
+
+    .bento-photo:hover .photo-bg {
+      opacity: 0.29;
+    }
+
+    .bento-photo .photo-veil {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 28%, rgba(255, 255, 255, 0.80) 68%, rgba(250, 248, 244, 0.56) 100%);
+    }
+
+    /* Flagship RM250,000 card */
+    .bento-hero {
+      grid-column: span 6;
+      background: var(--emerald-deep);
+      color: #FFFFFF;
+      border: none;
+      padding: 30px;
+    }
+
+    .bento-hero .photo-bg {
+      opacity: 0.36;
+      object-position: center;
+    }
+
+    .bento-hero .photo-veil {
+      background:
+        radial-gradient(360px 260px at 95% 10%, rgba(223, 183, 107, 0.22), transparent 65%),
+        linear-gradient(135deg, rgba(7, 62, 50, 0.94) 0%, rgba(11, 93, 75, 0.78) 58%, rgba(7, 62, 50, 0.90) 100%);
+    }
+
+    .bento-hero:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .bento-hero .bento-tag {
+      background: rgba(255, 255, 255, 0.14);
+      color: #F6E7C8;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+    }
+
+    .bento-hero .bento-metric {
+      color: #FFFFFF;
+      font-size: clamp(34px, 3.8vw, 46px);
+    }
+
+    .bento-hero .bento-desc {
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 430px;
+    }
+
+    .bento-sub-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bento-sub-pills span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      color: #FFFFFF;
+    }
+
+    .bento-med {
+      grid-column: span 3;
+    }
+
+    .bento-wide {
+      grid-column: span 4;
+    }
+
+    .bento-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-emerald {
+      background: var(--emerald-tint);
+      color: var(--emerald);
+    }
+
+    .icon-gold {
+      background: var(--gold-tint);
+      color: var(--gold);
+    }
+
+    .icon-navy {
+      background: rgba(20, 39, 62, 0.08);
+      color: var(--navy);
+    }
+
+    .bento-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(18, 33, 29, 0.07);
+      color: var(--muted);
+    }
+
+    .bento-metric {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 28px;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0 0 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .bento-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0 0 5px;
+    }
+
+    .bento-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+
+    /* Grounded micro-footer inside each benefit card */
+    .bento-foot {
+      margin-top: 2px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(18, 33, 29, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+    }
+
+    .bento-card.tone-gold .bento-foot {
+      color: #8F641D;
+    }
+
+    .bento-card.tone-navy .bento-foot {
+      color: var(--navy-soft);
+    }
+
+    /* ================= ABOUT / PHILOSOPHY (#cerita) ================= */
+    .story-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .story-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .story-banner {
+      position: relative;
+      height: 215px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .story-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story-card:hover .story-banner img {
+      transform: scale(1.03);
+    }
+
+    .story-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11, 93, 75, 0.10) 0%, rgba(255, 255, 255, 0.20) 48%, rgba(255, 255, 255, 0.92) 86%, #FFFFFF 100%);
+      pointer-events: none;
+    }
+
+    .story-banner-caption {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(18, 33, 29, 0.08);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      box-shadow: 0 4px 14px rgba(18, 33, 29, 0.08);
+    }
+
+    .story-content {
+      padding: 8px clamp(26px, 3.8vw, 42px) clamp(26px, 3.8vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      flex: 1;
+      margin-top: -18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .quote-mark {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.65;
+      user-select: none;
+      margin-bottom: 6px;
+    }
+
+    .story-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.2vw, 25px);
+      line-height: 1.38;
+      color: var(--ink);
+      margin: 0 0 14px;
+      font-weight: 500;
+    }
+
+    .story-body {
+      font-size: 15px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .story-signoff {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    .story-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--emerald-tint);
+      flex-shrink: 0;
+    }
+
+    .story-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .story-signoff strong {
+      display: block;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .story-signoff span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Value Cards with Subtle Right-Fade Photo Overlays */
+    .values-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .value-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px 26px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-sm);
+      flex: 1;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .value-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(11, 93, 75, 0.32);
+    }
+
+    .value-item .photo-bg {
+      opacity: 0.26;
+      object-position: right center;
+      filter: saturate(0.88);
+    }
+
+    .value-item:hover .photo-bg {
+      opacity: 0.34;
+      transform: scale(1.04);
+    }
+
+    .value-item .photo-veil {
+      background: linear-gradient(95deg, #FFFFFF 0%, rgba(255, 255, 255, 0.96) 54%, rgba(250, 248, 244, 0.72) 84%, rgba(250, 248, 244, 0.45) 100%);
+    }
+
+    .value-item h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 6px;
+      color: var(--ink);
+    }
+
+    .value-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.58;
+      max-width: 94%;
+    }
+
+    /* ================= 3 STEPS (#langkah) — UPGRADED EDITORIAL CARDS ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      position: relative;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 26px 26px 22px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .step-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(11, 93, 75, 0.32);
+    }
+
+    .step-card.step-1 {
+      background: linear-gradient(165deg, #FFFFFF 60%, #EEF6F2 100%);
+      border-top: 3px solid var(--emerald);
+    }
+
+    .step-card.step-2 {
+      background: linear-gradient(165deg, #FFFFFF 60%, #FBF5E9 100%);
+      border-top: 3px solid var(--gold-light);
+    }
+
+    .step-card.step-3 {
+      background: linear-gradient(165deg, #FFFFFF 60%, #EEF2F7 100%);
+      border-top: 3px solid var(--navy-soft);
+    }
+
+    .step-watermark {
+      position: absolute;
+      right: 16px;
+      top: 10px;
+      font-family: var(--font-serif);
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--emerald);
+      opacity: 0.06;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .step-card.step-2 .step-watermark {
+      color: var(--gold);
+      opacity: 0.1;
+    }
+
+    .step-card.step-3 .step-watermark {
+      color: var(--navy);
+      opacity: 0.07;
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #F6E7C8;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--ink-soft);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-foot {
+      padding-top: 12px;
+      border-top: 1px dashed rgba(18, 33, 29, 0.12);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-foot svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+    }
+
+    /* ================= QUOTE FORM (#anggaran) ================= */
+    .quote-shell {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+
+    .quote-aside {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: clamp(28px, 4vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .quote-aside .photo-bg {
+      opacity: 0.24;
+      object-position: center;
+    }
+
+    .quote-aside .photo-veil {
+      background:
+        radial-gradient(380px 300px at 10% 100%, rgba(185, 135, 56, 0.22), transparent 65%),
+        linear-gradient(155deg, rgba(20, 39, 62, 0.92) 0%, rgba(7, 62, 50, 0.88) 100%);
+    }
+
+    .quote-aside .kicker {
+      color: var(--gold-light);
+    }
+
+    .quote-aside h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 34px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: #FFFFFF;
+    }
+
+    .quote-aside p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 14.5px;
+    }
+
+    .quote-points {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .quote-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .quote-points svg {
+      color: var(--gold-light);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .wa-preview-box {
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .wa-preview-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .wa-preview-text {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.94);
+      white-space: pre-line;
+      margin: 0;
+    }
+
+    .quote-form-wrap {
+      padding: clamp(28px, 4vw, 44px);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label,
+    .field-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14.5px;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--emerald);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 4px rgba(11, 93, 75, 0.1);
+    }
+
+    /* Segmented Pill Controls */
+    .segment-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .segment-btn {
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-soft);
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      text-align: center;
+    }
+
+    .segment-btn[aria-pressed="true"] {
+      background: var(--emerald-tint);
+      border-color: var(--emerald);
+      color: var(--emerald-deep);
+      box-shadow: 0 2px 8px rgba(11, 93, 75, 0.1);
+    }
+
+    .form-submit {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-submit .btn {
+      width: 100%;
+      padding: 15px 24px;
+      font-size: 15.5px;
+    }
+
+    .form-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0;
+    }
+
+    /* ================= PDF LEAD MAGNET FUNNEL (#panduan) ================= */
+    .leadmag-card {
+      background: linear-gradient(135deg, #FBF7EE 0%, #F4EAD4 100%);
+      border: 1px solid rgba(185, 135, 56, 0.30);
+      border-radius: var(--radius-lg);
+      padding: clamp(28px, 4.5vw, 48px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(28px, 4vw, 48px);
+      align-items: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .leadmag-card .photo-bg {
+      opacity: 0.16;
+      object-position: right center;
+    }
+
+    .leadmag-card .photo-veil {
+      background: linear-gradient(110deg, rgba(251, 247, 238, 0.96) 35%, rgba(244, 234, 212, 0.78) 78%, rgba(244, 234, 212, 0.58) 100%);
+    }
+
+    .leadmag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(185, 135, 56, 0.14);
+      border: 1px solid rgba(185, 135, 56, 0.32);
+      color: #825818;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .leadmag-copy h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.16;
+      color: var(--ink);
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    .leadmag-copy > p {
+      margin: 0 0 18px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 540px;
+    }
+
+    .leadmag-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .leadmag-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .leadmag-list svg {
+      color: var(--emerald);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .leadmag-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .leadmag-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Editorial PDF Mockup Cover */
+    .pdf-showcase {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px 0;
+    }
+
+    .pdf-stack {
+      position: relative;
+      width: min(260px, 100%);
+    }
+
+    .pdf-page-back {
+      position: absolute;
+      inset: 10px -12px -10px 14px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      border: 1px solid rgba(18, 33, 29, 0.08);
+      box-shadow: 0 12px 28px rgba(18, 33, 29, 0.08);
+      transform: rotate(3.5deg);
+    }
+
+    .pdf-cover {
+      position: relative;
+      z-index: 1;
+      border-radius: 16px;
+      background:
+        radial-gradient(220px 160px at 95% 8%, rgba(223, 183, 107, 0.24), transparent 70%),
+        linear-gradient(155deg, var(--emerald) 0%, var(--emerald-deep) 65%, var(--navy) 100%);
+      color: #FFFFFF;
+      padding: 22px 22px 20px;
+      box-shadow: 0 20px 44px rgba(11, 62, 50, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 310px;
+      transform: rotate(-1.5deg);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .leadmag-card:hover .pdf-cover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .pdf-cover-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pdf-brand-mini {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(246, 231, 200, 0.32);
+      color: #F6E7C8;
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pdf-format-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #F6E7C8;
+      color: var(--navy);
+    }
+
+    .pdf-cover-body {
+      margin: 18px 0 16px;
+    }
+
+    .pdf-cover-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+    }
+
+    .pdf-cover-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.24;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: #FFFFFF;
+    }
+
+    .pdf-mini-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .pdf-mini-checks span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    .pdf-mini-checks span::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-light);
+      flex-shrink: 0;
+    }
+
+    .pdf-cover-foot {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* ================= PACKAGES (#pakej) WITH SUBTLE EDITORIAL PHOTO OVERLAYS ================= */
+    .pkgs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .pkg-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(11, 93, 75, 0.36);
+    }
+
+    .pkg-media {
+      position: relative;
+      height: 152px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .pkg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: saturate(0.92);
+    }
+
+    .pkg-card:hover .pkg-media img {
+      transform: scale(1.06);
+      filter: saturate(1);
+    }
+
+    .pkg-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 33, 29, 0.08) 0%,
+        rgba(255, 255, 255, 0.16) 45%,
+        rgba(255, 255, 255, 0.88) 84%,
+        #FFFFFF 100%
+      );
+      pointer-events: none;
+    }
+
+    .pkg-media-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pkg-card .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(18, 33, 29, 0.08);
+      box-shadow: 0 4px 12px rgba(18, 33, 29, 0.10);
+    }
+
+    .pkg-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-deep);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(18, 33, 29, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(18, 33, 29, 0.08);
+    }
+
+    .pkg-badge.gold {
+      color: #8F641D;
+    }
+
+    .pkg-badge.navy {
+      color: var(--navy);
+    }
+
+    .pkg-body {
+      padding: 6px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+      margin-top: -10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pkg-card h3 {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .pkg-card p {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      line-height: 1.58;
+    }
+
+    .pkg-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      transition: gap 0.2s ease, color 0.2s ease;
+    }
+
+    .pkg-action:hover {
+      gap: 10px;
+      color: var(--emerald-deep);
+    }
+
+    /* ================= ARTICLES (#artikel) — EDITORIAL PHOTO HEADERS ================= */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .article-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 0;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+      cursor: pointer;
+    }
+
+    .article-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--emerald);
+    }
+
+    .article-media {
+      position: relative;
+      height: 146px;
+      width: 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .article-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .article-card:hover .article-media img {
+      transform: scale(1.06);
+    }
+
+    .article-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(18, 33, 29, 0.10) 0%,
+        rgba(255, 255, 255, 0.15) 48%,
+        rgba(255, 255, 255, 0.88) 85%,
+        #FFFFFF 100%
+      );
+      pointer-events: none;
+    }
+
+    .article-media-badges {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .article-cat {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald-deep);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(18, 33, 29, 0.08);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .article-time {
+      font-size: 11.5px;
+      color: var(--ink-soft);
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .article-body {
+      padding: 6px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      flex: 1;
+      margin-top: -8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .article-card h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.3;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 10px;
+    }
+
+    .article-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+
+    .article-read {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--emerald);
+      transition: gap 0.2s ease;
+    }
+
+    .article-card:hover .article-read {
+      gap: 10px;
+    }
+
+    /* ================= FAQ (#faq) — NUMBERED & REFINED ================= */
+    .faq-list {
+      max-width: 820px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .faq-item[open] {
+      border-color: rgba(11, 93, 75, 0.35);
+      box-shadow: var(--shadow-sm);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FBFDFC 100%);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 19px 22px;
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .faq-idx {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald);
+      background: var(--emerald-tint);
+      padding: 4px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .faq-plus {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .faq-answer {
+      padding: 14px 22px 20px 68px;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.65;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    /* ================= FINAL CTA WITH SUBTLE PHOTO OVERLAY ================= */
+    .cta-banner {
+      background: var(--emerald-deep);
+      border-radius: var(--radius-lg);
+      padding: clamp(36px, 5vw, 60px);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .cta-banner .photo-bg {
+      opacity: 0.24;
+      object-position: center 30%;
+    }
+
+    .cta-banner .photo-veil {
+      background:
+        radial-gradient(460px 320px at 90% 10%, rgba(223, 183, 107, 0.22), transparent 65%),
+        linear-gradient(135deg, rgba(7, 62, 50, 0.92) 0%, rgba(20, 39, 62, 0.88) 100%);
+    }
+
+    .cta-banner-copy {
+      max-width: 580px;
+    }
+
+    .cta-banner h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.4vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 15.5px;
+    }
+
+    .cta-banner-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: #F6E7C8;
+      color: var(--navy);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-gold:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+      padding: 48px 0 112px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 22px;
+    }
+
+    .footer-agent {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-agent strong {
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--ink-soft);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-links a:hover {
+      color: var(--emerald);
+    }
+
+    .disclaimer-text {
+      line-height: 1.7;
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .admin-portal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .admin-portal-link:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      background: var(--emerald-tint);
+    }
+
+    /* ================= MODAL (ARTICLES) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(18, 33, 29, 0.56);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(640px, 100%);
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: clamp(24px, 4vw, 38px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.28);
+      position: relative;
+      animation: modalIn 0.22s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--emerald-tint);
+      color: var(--emerald);
+    }
+
+    .modal-dialog h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      margin: 12px 36px 16px 0;
+      color: var(--ink);
+    }
+
+    .modal-body p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--ink-soft);
+      line-height: 1.72;
+    }
+
+    .modal-body ul {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    .modal-footer {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= FLOATING WA & MOBILE BAR ================= */
+    .wa-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 80;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 28px rgba(31, 157, 85, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: var(--wa-hover);
+    }
+
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 85;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(18, 33, 29, 0.08);
+    }
+
+    .mobile-sticky-bar .btn {
+      flex: 1;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .hero-visual {
+        max-width: 400px;
+      }
+      .bento-hero {
+        grid-column: span 12;
+      }
+      .bento-med,
+      .bento-wide {
+        grid-column: span 6;
+      }
+      .story-layout,
+      .quote-shell,
+      .leadmag-card {
+        grid-template-columns: 1fr;
+      }
+      .pkgs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .articles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: calc(100% - 28px);
+      }
+      .utility-meta {
+        display: none;
+      }
+      .utility-inner {
+        justify-content: center;
+      }
+      .nav-bar {
+        min-height: 62px;
+      }
+      .nav-actions .btn-wa {
+        display: none;
+      }
+      .brand-name {
+        font-size: 14.5px;
+      }
+      .brand-sub {
+        font-size: 11.5px;
+      }
+      .hero {
+        padding: 28px 0 48px;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .portrait-backdrop {
+        inset: 10px -8px -8px 10px;
+      }
+      .story-banner {
+        height: 175px;
+      }
+      .section {
+        padding: 58px 0;
+      }
+      .bento-card {
+        padding: 20px 20px 18px;
+        gap: 12px;
+      }
+      .bento-hero {
+        padding: 24px 22px;
+      }
+      .bento-med,
+      .bento-wide {
+        grid-column: span 12;
+      }
+      .steps-grid,
+      .pkgs-grid,
+      .articles-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .faq-answer {
+        padding: 14px 20px 18px;
+      }
+      .leadmag-actions {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+      .wa-float {
+        display: none;
+      }
+      .mobile-sticky-bar {
+        display: flex;
+      }
+      .site-footer {
+        padding-bottom: 96px;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="draft">DRAF — BELUM DILULUSKAN TAKAFUL IKHLAS · BUKAN UNTUK PENERBITAN</div>
-<div class="topbar"><div class="wrap">
-  <span>✓ Ejen Takaful Ikhlas berdaftar · Kod <b>FG1016295</b></span>
-  <span>✓ Manfaat yang layak dilindungi PIDM</span>
-</div></div>
-<header>
-  <div class="wrap nav">
-    <div class="brand"><span class="logo">IK</span> Murni Rashid · Takaful Ikhlas</div>
-    <nav class="navlinks"><a href="#manfaat">Manfaat</a><a href="#artikel">Artikel</a><a href="#langkah">Cara mula</a><a href="#anggaran">Anggaran</a><a href="#pakej">Pakej</a><a href="#faq">FAQ</a></nav>
-    <a class="btn wa" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tanya%20pasal%20takaful."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg>WhatsApp</a>
-  </div>
-</header>
 
-<section class="hero"><div class="wrap">
-  <div>
-    <span class="eyebrow">Perlindungan Takaful Ikhlas</span>
-    <p class="greet" style="margin-top:12px">Assalamualaikum &amp; salam sejahtera 👋</p>
-    <h1>Saya Murni. Saya bantu awak <em>lindungi keluarga</em> — bukan sekadar jual.</h1>
-    <p class="lead">Ejen Takaful Ikhlas berdaftar (kod <strong>FG1016295</strong>). Saya luangkan masa faham keadaan awak dulu, baru cadang pelan yang betul-betul sesuai.</p>
-    <div class="hero-actions">
-      <a class="btn green" href="#anggaran">Kira anggaran saya</a>
-      <a class="btn wa" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tanya%20pasal%20takaful.">WhatsApp saya</a>
-    </div>
-    <div class="trust">
-      <span><span class="ck">✓</span> Ejen berdaftar · FG1016295</span>
-      <span><span class="ck">✓</span> Konsultasi percuma</span>
-      <span><span class="ck">✓</span> Tanpa paksa</span>
-      <span><span class="ck">✓</span> Dilindungi PIDM</span>
+  <!-- Compact Top Trust & Draft Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="draft-pill">Draf · Belum Diluluskan Takaful Ikhlas</span>
+      </div>
+      <div class="utility-meta">
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Ejen Berdaftar · Kod FG1016295
+        </span>
+        <span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Manfaat yang layak dilindungi PIDM
+        </span>
+      </div>
     </div>
   </div>
-  <div class="photo">
-    <img src="assets/murni.jpg" alt="Murni Rashid — Ejen Takaful Ikhlas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
-    <div class="badge">⭐ Murni Rashid · Ejen Takaful Ikhlas · Kod FG1016295</div>
-  </div>
-</div></section>
 
-<section class="section" style="padding-top:0"><div class="wrap">
-  <div class="stats">
-    <div class="stat g"><span class="ico">🏥</span><div class="num">RM250k<small> /tahun</small></div><p>Had tahunan medik</p></div>
-    <div class="stat t"><span class="ico">🛏️</span><div class="num">RM150<small> /hari</small></div><p>Bilik &amp; penginapan</p></div>
-    <div class="stat gold"><span class="ico">💳</span><div class="num">Tanpa<small> tunai</small></div><p>Bayaran terus hospital</p></div>
-    <div class="stat b"><span class="ico">♾️</span><div class="num">Tiada<small> had</small></div><p>Had seumur hidup</p></div>
-  </div>
-</div></section>
+  <!-- Sticky Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-bar">
+      <a href="#" class="brand" aria-label="Murni Rashid, Ejen Takaful Ikhlas">
+        <span class="brand-mark" aria-hidden="true">IK</span>
+        <span class="brand-text">
+          <span class="brand-name">Murni Rashid</span>
+          <span class="brand-sub">Perunding Takaful Ikhlas</span>
+        </span>
+      </a>
 
-<section class="section" id="manfaat"><div class="wrap">
-  <div class="section-head"><span class="kicker">IKHLAS Bersama + IKHLAS Medik</span>
-  <h2>Perlindungan hospital yang jelas</h2>
-  <p>IKHLAS Bersama ialah takaful endowmen. IKHLAS Medik menambah perlindungan hospital.</p></div>
-  <div class="benefits">
-    <div class="benefit"><div class="tile g">🏥</div><div class="num">RM250k<small> setahun</small></div><p>Had tahunan keseluruhan medik</p></div>
-    <div class="benefit"><div class="tile t">🛏️</div><div class="num">RM150<small> / hari</small></div><p>Bilik &amp; penginapan hospital</p></div>
-    <div class="benefit"><div class="tile b">💳</div><div class="num">Tanpa<small> tunai</small></div><p>Bayaran terus ke hospital</p></div>
-    <div class="benefit"><div class="tile gold">♾️</div><div class="num">Tiada<small> had</small></div><p>Had seumur hidup tidak terpakai</p></div>
-    <div class="benefit"><div class="tile p">🧾</div><div class="num">RM500<small> deduktibel</small></div><p>Anda tanggung RM500 pertama setiap tahun sijil</p></div>
-    <div class="benefit"><div class="tile te">🎂</div><div class="num">Umur 80<small>*</small></div><p>Tempoh perlindungan medik</p></div>
-  </div>
-</div></section>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#manfaat">Manfaat</a>
+        <a href="#cerita">Tentang Saya</a>
+        <a href="#langkah">Cara Mula</a>
+        <a href="#anggaran">Anggaran</a>
+        <a href="#pakej">Pelan Lain</a>
+        <a href="#artikel">Artikel</a>
+        <a href="#faq">FAQ</a>
+      </nav>
 
-<section class="section" id="cerita"><div class="wrap">
-  <div class="section-head"><span class="kicker">Kenapa saya</span><h2>Awak bukan nombor je</h2></div>
-  <div class="story">
-    <p>Saya jadi ejen takaful sebab saya pernah tengok sendiri macam mana satu bil hospital boleh kacau satu keluarga. Bukan pasal duit je — pasal tekanan masa kita sepatutnya fokus pada yang sakit.</p>
-    <p>Cara saya kerja senang: awak cerita keadaan awak, saya terangkan pilihan dengan jujur (termasuk yang awak <em>tak</em> perlukan), lepas tu awak decide. Takde push, takde pressure.</p>
-  </div>
-</div></section>
-
-<section class="section" id="artikel"><div class="wrap">
-  <div class="section-head"><span class="kicker">Artikel &amp; isu semasa</span><h2>Bacaan ringkas dari saya</h2><p>Kongsi ilmu takaful &amp; kewangan — biar awak buat keputusan dengan yakin.</p></div>
-  <div class="artikel">
-    <div class="post c-g"><div class="cat">Hibah</div><h3>Kenapa hibah penting untuk perancangan waris?</h3><p>Hibah bukan sekadar pemberian — ia alat penting pastikan harta sampai kepada orang yang anda sayang, tanpa tersekat lama.</p><span class="more">Baca lanjut →</span></div>
-    <div class="post c-t"><div class="cat">Edukasi</div><h3>5 salah faham biasa tentang takaful</h3><p>Ramai tak ambil perlindungan sebab salah faham. Saya jelaskan fakta sebenar, ringkas dan jujur.</p><span class="more">Baca lanjut →</span></div>
-    <div class="post c-b"><div class="cat">Isu Semasa</div><h3>Kos hospital makin naik — apa maknanya untuk keluarga anda?</h3><p>Satu bil hospital yang tak dijangka boleh kacau kewangan keluarga. Inilah sebab perlindungan itu penting.</p><span class="more">Baca lanjut →</span></div>
-  </div>
-</div></section>
-
-<section class="section" id="langkah"><div class="wrap">
-  <div class="section-head"><span class="kicker">3 langkah mudah</span><h2>Macam mana nak mula</h2><p>Senang je — tiada paksa, tiada komitmen sampai awak sendiri nak.</p></div>
-  <div class="steps">
-    <div class="step"><div class="n" style="background:linear-gradient(135deg,var(--green),var(--teal))">1</div><span class="ico">💬</span><h3>Cerita keadaan awak</h3><p>WhatsApp saya, cerita keperluan &amp; bajet. Saya dengar dulu.</p></div>
-    <div class="step"><div class="n" style="background:linear-gradient(135deg,var(--terra),#d98a5f)">2</div><span class="ico">📋</span><h3>Saya cadang pelan sesuai</h3><p>Saya terangkan pilihan dengan jujur — termasuk yang awak tak perlu.</p></div>
-    <div class="step"><div class="n" style="background:linear-gradient(135deg,var(--gold),#d3a944)">3</div><span class="ico">🛡️</span><h3>Daftar &amp; lindungi</h3><p>Saya bantu urus borang sampai siap, bukan tinggal awak sorang-sorang.</p></div>
-  </div>
-</div></section>
-
-<section class="section" id="anggaran"><div class="wrap">
-  <div class="section-head"><span class="kicker">Kira anggaran</span><h2>Berapa caruman awak?</h2><p>Isi ringkas, tekan hantar — mesej terus sampai WhatsApp saya. Saya kirakan angka sebenar untuk awak.</p></div>
-  <form class="quoteform" onsubmit="return kirim()">
-    <div class="row">
-      <div><label>Nama (optional)</label><input type="text" id="f-nama" placeholder="Nama awak"></div>
-      <div><label>Umur</label><input type="number" id="f-umur" min="18" max="70" placeholder="cth: 30"></div>
+      <div class="nav-actions">
+        <a class="btn btn-wa btn-sm" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20bertanya%20mengenai%20pelan%20takaful." target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+          WhatsApp
+        </a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
-    <div class="row">
-      <div><label>Jantina</label><select id="f-jantina"><option>Perempuan</option><option>Lelaki</option></select></div>
-      <div><label>Merokok?</label><select id="f-merokok"><option>Tidak</option><option>Ya</option></select></div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="brand">
+          <span class="brand-mark">IK</span>
+          <span class="brand-text">
+            <span class="brand-name">Murni Rashid</span>
+            <span class="brand-sub">Kod FG1016295</span>
+          </span>
+        </span>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="Tutup menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Navigasi mudah alih">
+        <a href="#manfaat">Manfaat Hospital</a>
+        <a href="#cerita">Tentang Saya</a>
+        <a href="#langkah">Cara Mula</a>
+        <a href="#anggaran">Kira Anggaran</a>
+        <a href="#pakej">Pelan Perlindungan</a>
+        <a href="#artikel">Artikel &amp; Ilmu</a>
+        <a href="#faq">Soalan Lazim (FAQ)</a>
+      </nav>
+      <a class="btn btn-wa" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20bertanya%20mengenai%20pelan%20takaful." target="_blank" rel="noopener noreferrer">
+        WhatsApp Murni Sekarang
+      </a>
     </div>
-    <div class="row">
-      <div style="grid-column:1/-1"><label>Jenis perlindungan yang nak</label><select id="f-pelan"><option>Medik &amp; hospital</option><option>Hibah (Dariku)</option><option>Personal Accident</option><option>Simpanan (Impianku / Savings Prime)</option><option>Tak pasti — nak tanya dulu</option></select></div>
+  </div>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            Takaful Ikhlas · Patuh Syariah
+          </div>
+
+          <p class="hero-greeting">Assalamualaikum &amp; salam sejahtera</p>
+
+          <h1>
+            Saya Murni. Bantu anda <em>lindungi keluarga</em> — bukan sekadar menjual.
+          </h1>
+
+          <p class="hero-lead">
+            Ejen Takaful Ikhlas berdaftar (kod <strong>FG1016295</strong>). Saya fahamkan dulu keperluan dan bajet anda, barulah saya syorkan pelan yang betul-betul sesuai.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#anggaran" class="btn btn-primary">
+              Kira Anggaran Anda
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20bertanya%20mengenai%20pelan%20takaful." target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#1F9D55" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+              WhatsApp Saya
+            </a>
+          </div>
+
+          <div class="trust-grid">
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Ejen berdaftar · FG1016295
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Konsultasi percuma
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Jujur, tiada paksaan
+            </div>
+            <div class="trust-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Manfaat dilindungi PIDM
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="portrait-backdrop" aria-hidden="true"></div>
+
+          <div class="portrait-frame">
+            <img
+              src="assets/murni.jpg"
+              onerror="this.onerror=null;this.src='https://wadadrxs02.github.io/lindung-diri/assets/murni.jpg';"
+              alt="Murni Rashid — Ejen Takaful Ikhlas berdaftar"
+              width="887"
+              height="1083"
+            >
+            <div class="portrait-scrim" aria-hidden="true"></div>
+            <div class="portrait-badge">
+              <div class="portrait-badge-info">
+                <strong>Murni Rashid</strong>
+                <span>Ejen Takaful Ikhlas · Kod FG1016295</span>
+              </div>
+              <span class="verified-chip">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Berdaftar
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BENTO BENEFITS (#manfaat) ================= -->
+    <section class="section" id="manfaat">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">IKHLAS Bersama + IKHLAS Medik</span>
+          <h2>Perlindungan hospital yang lengkap</h2>
+          <p>IKHLAS Bersama ialah pelan takaful asas (endowmen), manakala IKHLAS Medik menambah perlindungan bil hospital untuk anda sekeluarga.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Flagship Featured Bento Card -->
+          <div class="bento-card bento-hero has-photo-overlay reveal">
+            <img src="assets/medik-care.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <div class="bento-top">
+              <span class="bento-tag">Manfaat Utama</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#F6E7C8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+            </div>
+            <div>
+              <p class="bento-metric">RM250,000 / tahun</p>
+              <p class="bento-desc">Had tahunan perlindungan medik untuk menampung bil rawatan hospital yang semakin meningkat — tanpa had seumur hidup.</p>
+              <div class="bento-sub-pills">
+                <span>Tiada had seumur hidup</span>
+                <span>Kemasukan tanpa tunai</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Room & Board -->
+          <div class="bento-card bento-med tone-gold bento-photo has-photo-overlay reveal">
+            <img src="assets/medik-care.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+            <div class="bento-top">
+              <div class="icon-box icon-gold">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+              </div>
+              <span class="bento-tag">Wad Hospital</span>
+            </div>
+            <div>
+              <p class="bento-metric">RM150 <span style="font-size:16px;font-weight:500;color:var(--muted)">/hari</span></p>
+              <p class="bento-title">Bilik &amp; Penginapan</p>
+              <p class="bento-desc">Menampung kos bilik dan penginapan sepanjang anda dirawat di hospital panel.</p>
+            </div>
+            <div class="bento-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Wad selesa untuk pemulihan
+            </div>
+          </div>
+
+          <!-- Cashless -->
+          <div class="bento-card bento-med tone-emerald bento-photo has-photo-overlay reveal">
+            <img src="assets/pkg-accident.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <div class="bento-top">
+              <div class="icon-box icon-emerald">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              </div>
+              <span class="bento-tag">Kemasukan Mudah</span>
+            </div>
+            <div>
+              <p class="bento-metric">Tanpa Tunai</p>
+              <p class="bento-title">Bayaran Terus ke Hospital</p>
+              <p class="bento-desc">Urusan masuk wad di hospital panel lebih mudah, tanpa perlu keluarkan wang tunai dahulu.</p>
+            </div>
+            <div class="bento-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Rangkaian hospital panel luas
+            </div>
+          </div>
+
+          <!-- No Lifetime Limit -->
+          <div class="bento-card bento-wide tone-navy bento-photo has-photo-overlay reveal">
+            <img src="assets/story-family.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
+            <div class="bento-top">
+              <div class="icon-box icon-navy">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
+              </div>
+              <span class="bento-tag">Jangka Panjang</span>
+            </div>
+            <div>
+              <p class="bento-metric">Tiada Had</p>
+              <p class="bento-title">Tiada Had Seumur Hidup</p>
+              <p class="bento-desc">Had tahunan diperbaharui setiap tahun sijil supaya perlindungan anda sentiasa bersedia.</p>
+            </div>
+            <div class="bento-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Diperbaharui setiap tahun sijil
+            </div>
+          </div>
+
+          <!-- Deductible -->
+          <div class="bento-card bento-wide tone-gold bento-photo has-photo-overlay reveal">
+            <img src="assets/pkg-impianku.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+            <div class="bento-top">
+              <div class="icon-box icon-gold">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M13 16H8"/></svg>
+              </div>
+              <span class="bento-tag">Jelas &amp; Telus</span>
+            </div>
+            <div>
+              <p class="bento-metric">RM500</p>
+              <p class="bento-title">Deduktibel Tahunan</p>
+              <p class="bento-desc">Anda hanya bayar RM500 pertama bagi setiap tahun sijil; baki bil hospital ditanggung mengikut had pelan.</p>
+            </div>
+            <div class="bento-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Membantu caruman kekal mampu milik
+            </div>
+          </div>
+
+          <!-- Coverage Age -->
+          <div class="bento-card bento-wide tone-emerald bento-photo has-photo-overlay reveal">
+            <img src="assets/pkg-dariku.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <svg class="bento-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <div class="bento-top">
+              <div class="icon-box icon-emerald">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <span class="bento-tag">Hingga Usia Emas</span>
+            </div>
+            <div>
+              <p class="bento-metric">Umur 80*</p>
+              <p class="bento-title">Tempoh Perlindungan</p>
+              <p class="bento-desc">Perlindungan medik berterusan sehingga umur 80 tahun (*tertakluk kepada terma &amp; syarat sijil).</p>
+            </div>
+            <div class="bento-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Lindungi diri hingga persaraan
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT / PHILOSOPHY (#cerita) ================= -->
+    <section class="section section-warm" id="cerita">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Kenapa Bersama Saya</span>
+          <h2>Anda bukan sekadar pelanggan di atas kertas</h2>
+          <p>Setiap keluarga ada komitmen berbeza. Saya bantu anda faham setiap manfaat dengan jelas supaya anda buat keputusan dengan yakin.</p>
+        </div>
+
+        <div class="story-layout">
+          <div class="story-card reveal">
+            <div class="story-banner">
+              <img src="assets/story-family.jpg" alt="Keluarga bahagia menikmati ketenangan bersama di rumah" loading="lazy">
+              <span class="story-banner-caption">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                Demi Ketenangan Keluarga Anda
+              </span>
+            </div>
+
+            <div class="story-content">
+              <div>
+                <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+                <p class="story-quote">
+                  Saya menceburi bidang takaful kerana pernah lihat sendiri bagaimana satu bil hospital boleh menjejaskan kewangan sebuah keluarga.
+                </p>
+                <p class="story-body">
+                  Ia bukan soal wang semata-mata, tetapi tekanan fikiran di saat kita sepatutnya fokus menjaga ahli keluarga yang sakit. Cara kerja saya ringkas: anda kongsikan situasi dan bajet, saya terangkan pilihan secara jujur — termasuk manfaat yang belum perlu anda ambil. Keputusan sepenuhnya di tangan anda, tanpa sebarang paksaan.
+                </p>
+              </div>
+
+              <div class="story-signoff">
+                <div class="story-avatar">
+                  <img
+                    src="assets/murni.jpg"
+                    onerror="this.onerror=null;this.src='https://wadadrxs02.github.io/lindung-diri/assets/murni.jpg';"
+                    alt="Murni Rashid"
+                  >
+                </div>
+                <div>
+                  <strong>Murni Rashid</strong>
+                  <span>Perunding Takaful Ikhlas · Kod FG1016295</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="values-stack reveal">
+            <div class="value-item has-photo-overlay">
+              <img src="assets/pkg-savings.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+              <div class="photo-veil" aria-hidden="true"></div>
+              <div class="icon-box icon-emerald">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <h3>Fahami Keadaan Anda Dahulu</h3>
+                <p>Kita semak bajet bulanan, tanggungan, serta perlindungan sedia ada anda (termasuk manfaat syarikat) sebelum memilih pelan.</p>
+              </div>
+            </div>
+
+            <div class="value-item has-photo-overlay">
+              <img src="assets/pkg-impianku.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+              <div class="photo-veil" aria-hidden="true"></div>
+              <div class="icon-box icon-gold">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </div>
+              <div>
+                <h3>Terus Terang &amp; Tiada Caj Tersembunyi</h3>
+                <p>Saya jelaskan had manfaat, tempoh menunggu, deduktibel, dan caj sijil sejak awal supaya tiada kejutan di kemudian hari.</p>
+              </div>
+            </div>
+
+            <div class="value-item has-photo-overlay">
+              <img src="assets/pkg-dariku.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+              <div class="photo-veil" aria-hidden="true"></div>
+              <div class="icon-box icon-navy">
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+              </div>
+              <div>
+                <h3>Bantu Dari Pendaftaran Hingga Tuntutan</h3>
+                <p>Saya bantu uruskan permohonan sehingga sijil aktif dan sedia membimbing proses tuntutan bila anda perlukan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3 STEPS (#langkah) ================= -->
+    <section class="section" id="langkah">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker">3 Langkah Mudah</span>
+          <h2>Cara untuk bermula</h2>
+          <p>Mudah dan santai — tiada komitmen sehingga anda benar-benar berpuas hati dengan pilihan sendiri.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card step-1 reveal">
+            <span class="step-watermark" aria-hidden="true">01</span>
+            <div>
+              <div class="step-top">
+                <div class="icon-box icon-emerald">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                </div>
+                <span class="step-num">Langkah 01</span>
+              </div>
+              <h3 style="margin-top:16px">Kongsikan Keperluan Anda</h3>
+              <p>Isi borang anggaran atau WhatsApp saya. Maklumkan umur, keperluan utama, dan bajet bulanan yang selesa untuk anda.</p>
+            </div>
+            <div class="step-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Ambil masa sekitar 2 minit sahaja
+            </div>
+          </div>
+
+          <div class="step-card step-2 reveal">
+            <span class="step-watermark" aria-hidden="true">02</span>
+            <div>
+              <div class="step-top">
+                <div class="icon-box icon-gold">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
+                <span class="step-num">Langkah 02</span>
+              </div>
+              <h3 style="margin-top:16px">Semak Cadangan Pelan</h3>
+              <p>Saya sediakan anggaran sebenar dan bandingkan beberapa pilihan dengan penerangan yang ringkas serta mudah difahami.</p>
+            </div>
+            <div class="step-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Perbandingan 2–3 pilihan ikut bajet
+            </div>
+          </div>
+
+          <div class="step-card step-3 reveal">
+            <span class="step-watermark" aria-hidden="true">03</span>
+            <div>
+              <div class="step-top">
+                <div class="icon-box icon-navy">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                </div>
+                <span class="step-num">Langkah 03</span>
+              </div>
+              <h3 style="margin-top:16px">Daftar &amp; Aktifkan Sijil</h3>
+              <p>Bila anda bersedia, saya uruskan proses pendaftaran dari awal sampai sijil perlindungan anda disahkan aktif.</p>
+            </div>
+            <div class="step-foot">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Dibantu sehingga sijil diluluskan
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUOTE FORM (#anggaran) ================= -->
+    <section class="section section-warm" id="anggaran">
+      <div class="container">
+        <div class="quote-shell reveal">
+          <div class="quote-aside has-photo-overlay">
+            <img src="assets/pkg-savings.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+            <div class="photo-veil" aria-hidden="true"></div>
+            <div>
+              <span class="kicker">Semak Anggaran Percuma</span>
+              <h2>Berapa caruman bulanan anda?</h2>
+              <p>Isi maklumat ringkas di sebelah — mesej akan terus dihantar ke WhatsApp saya untuk kiraan sebenar mengikut profil anda.</p>
+
+              <ul class="quote-points">
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Kiraan sebenar oleh Murni sendiri, bukan anggaran automatik
+                </li>
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Disertakan 2 hingga 3 pilihan pelan mengikut bajet anda
+                </li>
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Percuma, tanpa komitmen dan maklumat anda dirahsiakan
+                </li>
+              </ul>
+            </div>
+
+            <div class="wa-preview-box">
+              <div class="wa-preview-label">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43z"/></svg>
+                Pratonton Mesej WhatsApp
+              </div>
+              <p class="wa-preview-text" id="waPreview">Salam Murni, saya ingin mendapatkan anggaran caruman takaful.
+Umur: -
+Jantina: Perempuan · Merokok: Tidak
+Pelan diminati: Medik &amp; hospital</p>
+            </div>
+          </div>
+
+          <div class="quote-form-wrap">
+            <form class="quoteform" id="quoteForm" novalidate>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="f-nama">Nama (pilihan)</label>
+                  <input id="f-nama" name="nama" type="text" placeholder="Contoh: Aisyah" autocomplete="given-name">
+                </div>
+
+                <div class="field">
+                  <label for="f-umur">Umur (tahun)</label>
+                  <input id="f-umur" name="umur" type="number" min="18" max="70" placeholder="Contoh: 30" inputmode="numeric">
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="lbl-jantina">Jantina</span>
+                  <input type="hidden" id="f-jantina" name="jantina" value="Perempuan">
+                  <div class="segment-group" role="group" aria-labelledby="lbl-jantina" data-target="f-jantina">
+                    <button type="button" class="segment-btn" data-val="Perempuan" aria-pressed="true">Perempuan</button>
+                    <button type="button" class="segment-btn" data-val="Lelaki" aria-pressed="false">Lelaki</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <span class="field-label" id="lbl-merokok">Status Merokok</span>
+                  <input type="hidden" id="f-merokok" name="merokok" value="Tidak">
+                  <div class="segment-group" role="group" aria-labelledby="lbl-merokok" data-target="f-merokok">
+                    <button type="button" class="segment-btn" data-val="Tidak" aria-pressed="true">Tidak</button>
+                    <button type="button" class="segment-btn" data-val="Ya" aria-pressed="false">Ya</button>
+                  </div>
+                </div>
+
+                <div class="field full">
+                  <label for="f-pelan">Jenis perlindungan yang diingini</label>
+                  <select id="f-pelan" name="pelan">
+                    <option value="Medik &amp; hospital">Medik &amp; hospital (IKHLAS Bersama + Medik)</option>
+                    <option value="Hibah (Dariku)">Hibah keluarga (Dariku)</option>
+                    <option value="Personal Accident">Kemalangan diri (Personal Accident)</option>
+                    <option value="Simpanan (Impianku / Savings Prime)">Simpanan &amp; perlindungan (Impianku / Savings Prime)</option>
+                    <option value="Belum pasti — ingin bertanya cadangan dahulu">Belum pasti — ingin bertanya cadangan dahulu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-submit">
+                <button type="submit" class="btn btn-wa">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89z"/></svg>
+                  Hantar Anggaran ke WhatsApp
+                </button>
+                <p class="form-hint">Terus buka WhatsApp dengan mesej siap diisi · Percuma &amp; tanpa komitmen.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PDF LEAD MAGNET FUNNEL (#panduan) ================= -->
+    <section class="section" id="panduan" style="padding-bottom: 12px;">
+      <div class="container">
+        <div class="leadmag-card has-photo-overlay reveal">
+          <img src="assets/pkg-impianku.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+          <div class="photo-veil" aria-hidden="true"></div>
+
+          <div class="leadmag-copy">
+            <span class="leadmag-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Panduan PDF Percuma
+            </span>
+            <h2>5 Soalan Penting Sebelum Ambil Takaful</h2>
+            <p>Belum bersedia untuk semak caruman? Dapatkan senarai semak ringkas ini supaya anda tahu apa yang patut ditanya sebelum membuat keputusan.</p>
+
+            <ul class="leadmag-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Cara semak sama ada had bilik &amp; had tahunan benar-benar mencukupi
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Perkara wajib faham tentang deduktibel, tempoh menunggu &amp; pengecualian
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                Dihantar terus ke WhatsApp anda — percuma &amp; tanpa sebarang komitmen
+              </li>
+            </ul>
+
+            <div class="leadmag-actions">
+              <a class="btn btn-primary" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20dapatkan%20PDF%20percuma%20%225%20Soalan%20Penting%20Sebelum%20Ambil%20Takaful%22." target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Minta Panduan PDF Percuma
+              </a>
+              <span class="leadmag-note">Terus ke WhatsApp · Respon pantas</span>
+            </div>
+          </div>
+
+          <div class="pdf-showcase" aria-hidden="true">
+            <div class="pdf-stack">
+              <div class="pdf-page-back"></div>
+              <div class="pdf-cover">
+                <div class="pdf-cover-top">
+                  <span class="pdf-brand-mini">IK</span>
+                  <span class="pdf-format-tag">PDF · Percuma</span>
+                </div>
+                <div class="pdf-cover-body">
+                  <div class="pdf-cover-kicker">Senarai Semak Ringkas</div>
+                  <div class="pdf-cover-title">5 Soalan Penting Sebelum Ambil Takaful</div>
+                  <div class="pdf-mini-checks">
+                    <span>Had tahunan &amp; had bilik wad</span>
+                    <span>Deduktibel &amp; caj tersembunyi</span>
+                    <span>Tempoh menunggu 30 hari</span>
+                    <span>Semakan bajet keluarga</span>
+                  </div>
+                </div>
+                <div class="pdf-cover-foot">
+                  <span>Murni Rashid</span>
+                  <span>Kod FG1016295</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OTHER PACKAGES (#pakej) ================= -->
+    <section class="section" id="pakej">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Pilihan Pelan Lain</span>
+          <h2>Hibah, kemalangan &amp; simpanan</h2>
+          <p>Selain kad perubatan, saya turut membantu perancangan hibah keluarga, perlindungan kemalangan diri, dan simpanan masa depan. Tertakluk kepada terma dan syarat sijil.</p>
+        </div>
+
+        <div class="pkgs-grid">
+          <article class="pkg-card has-photo-overlay reveal">
+            <div class="pkg-media">
+              <img src="assets/pkg-dariku.jpg" alt="Keluarga berjalan bersama di taman pada waktu senja" loading="lazy">
+              <div class="pkg-media-top">
+                <div class="icon-box icon-emerald">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                </div>
+                <span class="pkg-badge">Hibah</span>
+              </div>
+            </div>
+            <div class="pkg-body">
+              <div>
+                <h3>Dariku</h3>
+                <p>Bantuan tunai segera 10% (sehingga RM20,000) serta baki manfaat terus kepada waris pilihan anda. Kelayakan umur 30 hari hingga 70 tahun.</p>
+              </div>
+              <button type="button" class="pkg-action" data-select-plan="Hibah (Dariku)">
+                Tanya pelan ini
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="pkg-card has-photo-overlay reveal">
+            <div class="pkg-media">
+              <img src="assets/pkg-accident.jpg" alt="Profesional Malaysia berjalan tenang di laluan moden" loading="lazy">
+              <div class="pkg-media-top">
+                <div class="icon-box icon-navy">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <span class="pkg-badge navy">Kemalangan</span>
+              </div>
+            </div>
+            <div class="pkg-body">
+              <div>
+                <h3>Personal Accident</h3>
+                <p>Perlindungan kemalangan bermula RM10,000 berserta kos rawatan perubatan sehingga RM3,000. Sesuai untuk umur 18 hingga 65 tahun.</p>
+              </div>
+              <button type="button" class="pkg-action" data-select-plan="Personal Accident">
+                Tanya pelan ini
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="pkg-card has-photo-overlay reveal">
+            <div class="pkg-media">
+              <img src="assets/pkg-impianku.jpg" alt="Anak pokok hijau subur bersama buku nota simpanan" loading="lazy">
+              <div class="pkg-media-top">
+                <div class="icon-box icon-gold">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>
+                </div>
+                <span class="pkg-badge gold">Simpanan</span>
+              </div>
+            </div>
+            <div class="pkg-body">
+              <div>
+                <h3>Impianku</h3>
+                <p>Pelan simpanan berstruktur dengan bayaran tunai berkala setiap 2 tahun serta 100% jumlah perlindungan apabila matang.</p>
+              </div>
+              <button type="button" class="pkg-action" data-select-plan="Simpanan (Impianku / Savings Prime)">
+                Tanya pelan ini
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="pkg-card has-photo-overlay reveal">
+            <div class="pkg-media">
+              <img src="assets/pkg-savings.jpg" alt="Pasangan merancang kewangan masa hadapan di rumah" loading="lazy">
+              <div class="pkg-media-top">
+                <div class="icon-box icon-gold">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <span class="pkg-badge gold">Simpanan</span>
+              </div>
+            </div>
+            <div class="pkg-body">
+              <div>
+                <h3>Savings Prime</h3>
+                <p>Gabungan simpanan berkala bersama perlindungan kematian atau hilang upaya kekal (TPD) bermula RM10,000.</p>
+              </div>
+              <button type="button" class="pkg-action" data-select-plan="Simpanan (Impianku / Savings Prime)">
+                Tanya pelan ini
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ARTICLES (#artikel) ================= -->
+    <section class="section section-warm" id="artikel">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="kicker">Artikel &amp; Perkongsian</span>
+          <h2>Bacaan ringkas untuk anda</h2>
+          <p>Perkongsian ilmu takaful dan perancangan kewangan keluarga — ringkas, padat dan mudah difahami.</p>
+        </div>
+
+        <div class="articles-grid">
+          <button type="button" class="article-card reveal" data-article="hibah">
+            <div class="article-media">
+              <img src="assets/pkg-dariku.jpg" alt="Perancangan hibah untuk keluarga" loading="lazy">
+              <div class="article-media-badges">
+                <span class="article-cat">Hibah</span>
+                <span class="article-time">2 min bacaan</span>
+              </div>
+            </div>
+            <div class="article-body">
+              <div>
+                <h3>Kenapa hibah penting untuk perancangan waris?</h3>
+                <p>Hibah membantu memastikan dana kecemasan sampai terus kepada insan tersayang tanpa perlu menunggu proses pusaka yang panjang.</p>
+              </div>
+              <span class="article-read">
+                Baca artikel penuh
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="article-card reveal" data-article="salahfaham">
+            <div class="article-media">
+              <img src="assets/pkg-impianku.jpg" alt="Fakta sebenar tentang takaful" loading="lazy">
+              <div class="article-media-badges">
+                <span class="article-cat">Edukasi</span>
+                <span class="article-time">3 min bacaan</span>
+              </div>
+            </div>
+            <div class="article-body">
+              <div>
+                <h3>5 salah faham biasa tentang takaful</h3>
+                <p>Ramai menangguhkan perlindungan kerana andaian yang kurang tepat. Semak fakta sebenar dengan penerangan yang ringkas dan jujur.</p>
+              </div>
+              <span class="article-read">
+                Baca artikel penuh
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="article-card reveal" data-article="koshospital">
+            <div class="article-media">
+              <img src="assets/medik-care.jpg" alt="Persediaan menghadapi kenaikan kos perubatan" loading="lazy">
+              <div class="article-media-badges">
+                <span class="article-cat">Isu Semasa</span>
+                <span class="article-time">2 min bacaan</span>
+              </div>
+            </div>
+            <div class="article-body">
+              <div>
+                <h3>Kos hospital makin naik — apa kesannya pada keluarga?</h3>
+                <p>Satu bil rawatan luar jangka boleh menjejaskan simpanan bertahun-tahun. Fahami bagaimana kad perubatan melindungi simpanan keluarga anda.</p>
+              </div>
+              <span class="article-read">
+                Baca artikel penuh
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ (#faq) ================= -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="kicker">Soalan Lazim</span>
+          <h2>Soalan yang kerap ditanya</h2>
+          <p>Jawapan ringkas dan terus terang. Jika ada persoalan lain, mesej sahaja saya di WhatsApp.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-idx">01</span>
+                Apa maksud deduktibel RM500?
+              </span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Anda hanya menanggung RM500 pertama bagi kos rawatan dalam setiap tahun sijil. Baki kos rawatan seterusnya dilindungi oleh pelan sehingga had tahunan dan had manfaat yang berkaitan.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-idx">02</span>
+                Boleh batalkan sijil selepas mendaftar?
+              </span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Boleh. Anda mempunyai tempoh bertenang (free-look period) selama 15 hari selepas sijil diterima. Selepas tempoh tersebut, penyerahan sijil boleh dibuat secara bertulis untuk mendapatkan baki dalam Dana Pelaburan Peserta (PIF), jika ada.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-idx">03</span>
+                Adakah terdapat yuran atau caj lain?
+              </span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Antara caj yang dikenakan termasuk yuran wakalah 6.9%, caj sijil antara RM4 hingga RM5 sebulan, serta yuran lain seperti yang dinyatakan secara terperinci dalam Helaian Pendedahan Produk (PDS). Sila minta salinan penuh daripada Murni sebelum mendaftar.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-q-wrap">
+                <span class="faq-idx">04</span>
+                Adakah manfaat dilindungi PIDM?
+              </span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </summary>
+            <div class="faq-answer">
+              Ya, manfaat yang layak di bawah sijil takaful dilindungi oleh PIDM sehingga had perlindungan yang ditetapkan. Rujuk brosur Sistem Perlindungan Manfaat Takaful dan Insurans (TIPS) PIDM atau layari <a href="https://www.pidm.gov.my" target="_blank" rel="noopener noreferrer" style="color:var(--emerald);text-decoration:underline">www.pidm.gov.my</a>.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FINAL CTA ================= -->
+    <section class="section" style="padding-top: 12px;">
+      <div class="container">
+        <div class="cta-banner has-photo-overlay reveal">
+          <img src="assets/story-family.jpg" alt="" class="photo-bg" aria-hidden="true" loading="lazy">
+          <div class="photo-veil" aria-hidden="true"></div>
+          <div class="cta-banner-copy">
+            <h2>Sedia lindungi keluarga anda hari ini?</h2>
+            <p>Berbual dahulu dengan saya — konsultasi percuma, tanpa paksaan, dan semua soalan anda dijawab dengan jelas.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-gold" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20memulakan%20perancangan%20takaful." target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43z"/></svg>
+              WhatsApp Murni Sekarang
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-agent">
+          <strong>Murni Rashid · Ejen Takaful Ikhlas</strong>
+          <span>Kod Ejen Berdaftar: FG1016295 &nbsp;·&nbsp; WhatsApp: +60 17-847 3527</span>
+        </div>
+        <div class="footer-links">
+          <a href="#manfaat">Manfaat</a>
+          <a href="#anggaran">Kira Anggaran</a>
+          <a href="#pakej">Pelan Lain</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </div>
+
+      <p class="disclaimer-text">
+        <strong>Penting:</strong> Maklumat di laman ini adalah untuk ilustrasi umum sahaja dan bukan merupakan nasihat kewangan peribadi. Sumbangan sebenar bergantung kepada umur, jantina, status merokok, pekerjaan, dan pilihan pelan. Tertakluk kepada terma dan syarat sijil. Perlindungan medik bermula selepas tempoh menunggu 30 hari dari tarikh kuat kuasa sijil. Penyakit sedia ada tidak dilindungi melainkan diterima secara bertulis. Manfaat yang layak dilindungi PIDM sehingga had — rujuk TIPS PIDM atau www.pidm.gov.my. <strong>DRAF</strong> — belum mendapat kelulusan Takaful Ikhlas dan bukan untuk penerbitan rasmi.
+      </p>
+
+      <div class="footer-bottom">
+        <span>&copy; Murni Rashid · Profil Perunding Takaful Ikhlas</span>
+        <a class="admin-portal-link" href="agent-admin.html">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Portal Ejen: Kemas kini profil &amp; artikel
+        </a>
+      </div>
     </div>
-    <button class="btn green" type="submit" style="width:100%">Hantar ke WhatsApp →</button>
-    <div class="hint">Anggaran sebenar dikira saya ikut maklumat awak — bukan auto. Tiada komitmen.</div>
-  </form>
-</div></section>
+  </footer>
 
-<section class="section" id="pakej"><div class="wrap">
-  <div class="section-head"><span class="kicker">Pakej lain</span><h2>Perlindungan &amp; simpanan</h2><p>Tertakluk pada terma dan syarat sijil.</p></div>
-  <div class="pkgs">
-    <div class="pkg g"><span class="ico">🤲</span><div class="name">Dariku</div><div class="tag">Hibah</div><p>Bantuan segera 10% (hingga RM20k) + baki kepada waris. Umur 30 hari–70 tahun.</p></div>
-    <div class="pkg t"><span class="ico">🦺</span><div class="name">Personal Accident</div><div class="tag">Kemalangan</div><p>Perlindungan dari RM10k + perubatan hingga RM3k. Umur 18–65.</p></div>
-    <div class="pkg gold"><span class="ico">🌱</span><div class="name">Impianku</div><div class="tag">Simpanan</div><p>Manfaat tunai setiap 2 tahun + 100% jumlah bila matang.</p></div>
-    <div class="pkg b"><span class="ico">💰</span><div class="name">Savings Prime</div><div class="tag">Simpanan</div><p>Simpanan berkala + perlindungan kematian/TPD dari RM10k.</p></div>
+  <!-- Floating WhatsApp Button (Desktop) -->
+  <a class="wa-float" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20bertanya%20mengenai%20pelan%20takaful." target="_blank" rel="noopener noreferrer" aria-label="Hubungi Murni Rashid melalui WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.43zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.75.98 1-3.65-.24-.38a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.88.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-sticky-bar" aria-label="Tindakan pantas">
+    <a href="#anggaran" class="btn btn-outline">Kira Anggaran</a>
+    <a href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20ingin%20bertanya%20mengenai%20pelan%20takaful." target="_blank" rel="noopener noreferrer" class="btn btn-wa">WhatsApp</a>
   </div>
-</div></section>
 
-<section class="section" id="faq"><div class="wrap">
-  <div class="section-head"><span class="kicker">Soalan lazim</span><h2>Yang orang selalu tanya</h2></div>
-  <div class="faq">
-    <details open><summary>Apa maksud deduktibel RM500?</summary><div class="a">Anda tanggung RM500 pertama setiap tahun sijil. Selebihnya dilindungi sehingga had yang berkaitan.</div></details>
-    <details><summary>Boleh batalkan selepas daftar?</summary><div class="a">Boleh, dalam tempoh bertenang 15 hari. Selepas itu serah sijil secara bertulis untuk amaun dalam PIF (jika ada).</div></details>
-    <details><summary>Ada yuran lain?</summary><div class="a">Antaranya yuran wakalah 6.9%, caj sijil RM4–RM5 sebulan, dan yuran lain seperti dalam helaian produk. Minta salinan daripada Murni.</div></details>
-    <details><summary>Adakah manfaat dilindungi PIDM?</summary><div class="a">Manfaat yang layak dilindungi PIDM sehingga had. Rujuk TIPS PIDM atau www.pidm.gov.my.</div></details>
+  <!-- Article Reading Modal -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup artikel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="article-cat" id="modalCat">Artikel</span>
+      <h3 id="modalTitle">Tajuk Artikel</h3>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <span style="font-size:13px;color:var(--muted);">Ada soalan lanjut mengenai topik ini?</span>
+        <a id="modalWaBtn" href="https://wa.me/60178473527" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-sm">
+          Tanya Murni di WhatsApp
+        </a>
+      </div>
+    </div>
   </div>
-</div></section>
 
-<section class="section"><div class="wrap">
-  <div class="cta-final">
-    <h2>Dah bersedia lindungi keluarga?</h2>
-    <p>Bercakap dengan saya — konsultasi percuma, tanpa paksa, jawab semua soalan awak.</p>
-    <a class="btn" style="background:#fff;color:var(--terra)" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20mula%20takaful.">WhatsApp Murni sekarang</a>
-  </div>
-</div></section>
+  <script>
+    (function () {
+      const WA_NUMBER = "60178473527";
 
-<footer class="disclaimer"><div class="wrap">
-  <strong>Penting:</strong> Maklumat di laman ini ialah ilustrasi umum sahaja, bukan nasihat kewangan. Sumbangan sebenar bergantung pada umur, jantina, pekerjaan dan pelan. Tertakluk kepada terma &amp; syarat sijil. Perlindungan medik bermula 30 hari selepas tarikh kuat kuasa. Penyakit sedia ada tidak dilindungi melainkan diterima. Manfaat yang layak dilindungi PIDM sehingga had — rujuk TIPS PIDM atau www.pidm.gov.my.
-  <br><br>DRAF — belum mendapat kelulusan Takaful Ikhlas. Ejen: Murni Rashid · Kod ejen: FG1016295 · WhatsApp +60 17-847 3527
-</div></footer>
-<div class="adminlink">🔑 Ejen? <a href="agent-admin.html">Log masuk untuk kemas kini profil &amp; artikel</a></div>
+      // 1. Header shadow on scroll
+      const header = document.getElementById("siteHeader");
+      window.addEventListener("scroll", () => {
+        header.classList.toggle("scrolled", window.scrollY > 12);
+      }, { passive: true });
 
-<div class="ctabar"><a class="btn wa" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tanya%20pasal%20takaful.">WhatsApp</a><a class="btn green" href="#anggaran">Kira anggaran</a></div>
-<a class="wa-float" href="https://wa.me/60178473527?text=Salam%20Murni%2C%20saya%20nak%20tanya%20pasal%20takaful."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3Z"/></svg></a>
-<script>
-function kirim(){
-  var n=document.getElementById('f-nama').value||'-';
-  var u=document.getElementById('f-umur').value||'-';
-  var j=document.getElementById('f-jantina').value;
-  var m=document.getElementById('f-merokok').value;
-  var p=document.getElementById('f-pelan').value;
-  var msg='Salam Murni, saya nak anggaran takaful.\nNama: '+n+'\nUmur: '+u+'\nJantina: '+j+'\nMerokok: '+m+'\nPelan: '+p;
-  window.open('https://wa.me/60178473527?text='+encodeURIComponent(msg),'_blank');
-  return false;
-}
-</script>
+      // 2. Mobile drawer navigation
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const drawerClose = document.getElementById("drawerClose");
+
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle("open", open);
+        mobileDrawer.setAttribute("aria-hidden", String(!open));
+        menuToggle.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      menuToggle.addEventListener("click", () => setDrawer(true));
+      drawerClose.addEventListener("click", () => setDrawer(false));
+      mobileDrawer.addEventListener("click", (e) => {
+        if (e.target === mobileDrawer) setDrawer(false);
+      });
+      mobileDrawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => setDrawer(false));
+      });
+
+      // 3. Segmented pill controls + Live WhatsApp preview
+      const namaEl = document.getElementById("f-nama");
+      const umurEl = document.getElementById("f-umur");
+      const jantinaEl = document.getElementById("f-jantina");
+      const merokokEl = document.getElementById("f-merokok");
+      const pelanEl = document.getElementById("f-pelan");
+      const previewEl = document.getElementById("waPreview");
+
+      function buildMessage() {
+        const nama = (namaEl.value || "").trim();
+        const umur = (umurEl.value || "").trim();
+        const jantina = jantinaEl.value;
+        const merokok = merokokEl.value;
+        const pelan = pelanEl.value;
+
+        const lines = [
+          nama ? `Salam Murni, saya ${nama}. Saya ingin mendapatkan anggaran caruman takaful.` : "Salam Murni, saya ingin mendapatkan anggaran caruman takaful.",
+          `Umur: ${umur ? umur + " tahun" : "-"}`,
+          `Jantina: ${jantina} · Merokok: ${merokok}`,
+          `Pelan diminati: ${pelan}`
+        ];
+        return lines.join("\n");
+      }
+
+      function updatePreview() {
+        previewEl.textContent = buildMessage();
+      }
+
+      document.querySelectorAll(".segment-group").forEach((group) => {
+        const targetInput = document.getElementById(group.dataset.target);
+        group.querySelectorAll(".segment-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            group.querySelectorAll(".segment-btn").forEach((b) => b.setAttribute("aria-pressed", "false"));
+            btn.setAttribute("aria-pressed", "true");
+            targetInput.value = btn.dataset.val;
+            updatePreview();
+          });
+        });
+      });
+
+      [namaEl, umurEl, pelanEl].forEach((el) => {
+        el.addEventListener("input", updatePreview);
+        el.addEventListener("change", updatePreview);
+      });
+
+      // 4. Quote form submit -> WhatsApp
+      const quoteForm = document.getElementById("quoteForm");
+      quoteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const msg = buildMessage();
+        const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // 5. Package card quick-select -> scroll to quote form
+      document.querySelectorAll("[data-select-plan]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          pelanEl.value = btn.dataset.selectPlan;
+          updatePreview();
+          document.getElementById("anggaran").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => umurEl.focus({ preventScroll: true }), 450);
+        });
+      });
+
+      // 6. Article reading modal
+      const ARTICLES = {
+        hibah: {
+          cat: "Hibah",
+          title: "Kenapa hibah penting untuk perancangan waris?",
+          body: `
+            <p>Apabila pencari nafkah meninggal dunia, aset seperti akaun bank dan hartanah lazimnya perlu melalui proses pentadbiran pusaka yang memakan masa sebelum dapat dicairkan oleh waris.</p>
+            <p>Melalui penamaan <strong>Hibah Takaful</strong>, manfaat kematian disalurkan terus kepada penerima yang dinamakan tanpa perlu dibahagikan mengikut faraid atau tersekat dalam proses pembekuan harta.</p>
+            <ul>
+              <li><strong>Aliran tunai segera:</strong> Membantu pasangan dan anak-anak menampung kos sara hidup bulanan.</li>
+              <li><strong>Menyelesaikan komitmen:</strong> Boleh digunakan untuk melangsaikan hutang atau menampung kos pengurusan pusaka.</li>
+              <li><strong>Lebih terancang:</strong> Anda sendiri menentukan penerima manfaat secara jelas ketika masih sihat.</li>
+            </ul>
+            <p>Pelan seperti <strong>Dariku</strong> turut menawarkan bantuan tunai segera untuk meringankan beban keluarga anda di saat paling genting.</p>
+          `,
+          waText: "Salam Murni, saya baru membaca artikel hibah di laman profil anda. Boleh kongsikan lebih lanjut mengenai pelan Dariku?"
+        },
+        salahfaham: {
+          cat: "Edukasi",
+          title: "5 salah faham biasa tentang takaful",
+          body: `
+            <p>Ramai sebenarnya sedar akan kepentingan perlindungan, tetapi menangguhkan tindakan kerana beberapa tanggapan kurang tepat:</p>
+            <ul>
+              <li><strong>"Saya masih muda &amp; sihat, tunggu nanti."</strong> — Masa muda dan sihat ialah waktu terbaik kerana sumbangan lebih rendah dan permohonan lebih mudah diluluskan tanpa pengecualian penyakit sedia ada.</li>
+              <li><strong>"Syarikat sudah menyediakan kad medik."</strong> — Manfaat majikan sangat membantu, namun biasanya mempunyai had tertentu dan terhenti sebaik sahaja anda bertukar kerja atau bersara.</li>
+              <li><strong>"Takaful mesti mahal."</strong> — Pelan boleh disesuaikan mengikut bajet dan keutamaan sebenar keluarga anda.</li>
+              <li><strong>"Susah untuk membuat tuntutan nanti."</strong> — Selagi maklumat kesihatan diisytiharkan dengan jujur semasa memohon dan terma tempoh menunggu difahami, proses tuntutan berjalan mengikut peraturan sijil.</li>
+              <li><strong>"Bertanya ejen nanti akan dipaksa membeli."</strong> — Di sini, konsultasi adalah percuma dan anda bebas membuat keputusan pada masa yang selesa.</li>
+            </ul>
+          `,
+          waText: "Salam Murni, saya baru membaca artikel 5 salah faham takaful. Saya ingin bertanya pelan yang sesuai mengikut bajet saya."
+        },
+        koshospital: {
+          cat: "Isu Semasa",
+          title: "Kos hospital makin naik — apa kesannya pada keluarga?",
+          body: `
+            <p>Inflasi kos perubatan meningkat setiap tahun disebabkan teknologi rawatan moden, ubat-ubatan baharu, serta kos pembedahan pakar. Satu kemasukan wad akibat kemalangan atau penyakit kritikal boleh mencecah puluhan ribu ringgit.</p>
+            <p>Tanpa perlindungan medik yang mencukupi, keluarga sering terpaksa mengeluarkan simpanan kecemasan, menangguhkan matlamat kewangan, atau menanggung hutang selepas pulih.</p>
+            <ul>
+              <li><strong>Lindungi simpanan anda:</strong> Biarkan dana takaful menampung bil hospital besar sementara simpanan keluarga kekal terpelihara.</li>
+              <li><strong>Akses rawatan lebih pantas:</strong> Kemudahan tanpa tunai di hospital panel memudahkan kemasukan wad apabila kecemasan berlaku.</li>
+              <li><strong>Had tahunan mencukupi:</strong> Dengan had tahunan RM250,000 dan tiada had seumur hidup di bawah IKHLAS Medik, fokus anda hanyalah untuk sembuh.</li>
+            </ul>
+          `,
+          waText: "Salam Murni, saya baru membaca artikel kos hospital. Boleh bantu kirakan anggaran kad perubatan IKHLAS Medik?"
+        }
+      };
+
+      const modal = document.getElementById("articleModal");
+      const modalClose = document.getElementById("modalClose");
+      const modalCat = document.getElementById("modalCat");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalBody = document.getElementById("modalBody");
+      const modalWaBtn = document.getElementById("modalWaBtn");
+
+      function openArticle(key) {
+        const data = ARTICLES[key];
+        if (!data) return;
+        modalCat.textContent = data.cat;
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = data.body;
+        modalWaBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(data.waText)}`;
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeArticle() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll("[data-article]").forEach((card) => {
+        card.addEventListener("click", () => openArticle(card.dataset.article));
+      });
+      modalClose.addEventListener("click", closeArticle);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeArticle();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (modal.classList.contains("open")) closeArticle();
+          if (mobileDrawer.classList.contains("open")) setDrawer(false);
+        }
+      });
+
+      // 7. Scroll reveal
+      const reveals = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("visible"));
+      }
+    })();
+  </script>
 </body>
 </html>
