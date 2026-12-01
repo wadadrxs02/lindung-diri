@@ -20,12 +20,15 @@ Produk = **laman profil ejen + editor ringkas** (macam website builder khas untu
 | Laman profil (agent-profile) | Hero + foto + salam, manfaat, cerita, artikel, lead form, FAQ, CTA |
 | Panel ejen (agent-admin) | Edit profil (foto/nama/kod/WA/bio) + urus artikel (tambah/edit/buang) |
 
-## Business model (cadangan)
-- **Subscription bulanan per ejen**:
-  - Starter RM29/bulan (1 laman + 5 artikel)
-  - Pro RM59/bulan (artikel tanpa had + domain sendiri)
-  - Agency RM99/bulan (untuk team lead yang jual pada downline)
-- Free trial 14 hari.
+## Business model (DIPUTUSKAN)
+- **RM49 / tahun** per ejen — satu harga ringkas.
+- Termasuk: laman profil + panel ejen + subdomain sendiri + artikel tanpa had.
+- Free trial 14 hari (optional).
+
+## Domain
+- Daftar domain utama: **lindung-diri.my** (domain .my, ~RM50–80/tahun).
+- Setiap ejen dapat **subdomain di depan**: `nama.lindung-diri.my` (contoh `wada.lindung-diri.my`, `murni.lindung-diri.my`).
+- Proses: ejen daftar → pilih nama → sistem buat subdomain → render laman profil ejen ke subdomain tu.
 
 ## Tech stack
 - **Sekarang (demo):** HTML statik (agent-profile.html + agent-admin.html).
@@ -41,6 +44,7 @@ Produk = **laman profil ejen + editor ringkas** (macam website builder khas untu
 
 ## Next steps (untuk keputusan)
 - [ ] Sahkan nama produk (cadangan: AgentSite / ProfilEjen / LamanEjen?)
-- [ ] Sahkan harga subscription
-- [ ] Sahkan adakah perlu "domain sendiri" (contoh murni.takaful.my) atau cukup subfolder?
+- [x] Harga subscription — RM49/tahun ✅
+- [x] Domain — subdomain per ejen `nama.lindung-diri.my` ✅
 - [ ] Pilih stack v1 (Next.js + Supabase disyorkan)
+- [ ] Daftar domain `lindung-diri.my` (perlu buat di registrar .my, cth: Exabytes / Shinjiru / MYNIC)
