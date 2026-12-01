@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Ejen · Kemas Kini Profil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f6;--panel:#fff;--ink:#10241f;--muted:#64748b;--line:#e5ece9;--green:#0e8a72;--teal:#0ea5a4;--terra:#c96f4a;--radius:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.top{background:var(--panel);border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:30}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+.top .mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;display:grid;place-items:center;font-weight:800}
+.top .acts{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.btn.primary{background:linear-gradient(135deg,var(--green),var(--teal));color:#fff;border:none;box-shadow:0 8px 20px rgba(14,138,114,.22)}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--muted)}
+.wrap{max-width:880px;margin:auto;padding:28px 20px 80px}
+.demobar{background:linear-gradient(90deg,#fef3c7,#fff7ed);border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;margin-bottom:22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px;margin-bottom:20px}
+.card h2{font-size:18px;font-weight:800;margin:0 0 4px}
+.card .sub{font-size:13.5px;color:var(--muted);margin:0 0 20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--green);outline-offset:1px}
+.field .hint{font-size:12px;color:var(--muted);margin-top:5px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photo-up{display:flex;align-items:center;gap:18px}
+.photo-up .ph{width:80px;height:80px;border-radius:16px;background:linear-gradient(135deg,#f3e3d3,#e4cbb2);overflow:hidden;flex-shrink:0}
+.photo-up .ph img{width:100%;height:100%;object-fit:cover}
+.photo-up .up-actions{display:flex;flex-direction:column;gap:8px}
+.article-list{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.art-row{display:flex;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line)}
+.art-row:last-child{border-bottom:none}
+.art-row .cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:3px 10px;border-radius:99px;background:#eef4f1;color:var(--green);white-space:nowrap}
+.art-row .t{flex:1;font-weight:600;font-size:14.5px}
+.art-row .del{color:#dc2626;font-size:13px;font-weight:600;cursor:pointer;background:none;border:none}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:640px){.row2{grid-template-columns:1fr}.top{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="brand"><span class="mark">IK</span> Panel Ejen · Kemas Kini</div>
+  <div class="acts">
+    <a class="btn ghost" href="agent-profile.html">👁️ Lihat Laman</a>
+    <button class="btn primary" onclick="simpan()">💾 Simpan</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="demobar">⚠️ Ini prototaip demo panel ejen — perubahan TIDAK disimpan (tiada backend lagi). Di versi sebenar, ejen login dan simpan perubahan terus.</div>
+
+  <div class="card">
+    <h2>Profil Ejen</h2>
+    <p class="sub">Maklumat asas yang akan dipaparkan di laman profil anda.</p>
+    <div class="photo-up" style="margin-bottom:18px">
+      <div class="ph"><img src="assets/murni.jpg" alt=""></div>
+      <div class="up-actions"><button class="btn">📷 Tukar Gambar</button><span style="font-size:12px;color:var(--muted)">JPG/PNG, maks 2MB</span></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Nama Ejen</label><input value="Murni Rashid"></div>
+      <div class="field"><label>Kod Ejen</label><input value="FG1016295"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Nombor WhatsApp</label><input value="+60 17-847 3527"></div>
+      <div class="field"><label>Emel (optional)</label><input placeholder="emel@example.com"></div>
+    </div>
+    <div class="field"><label>Tagline / Intro</label><input value="Saya bantu anda pilih perlindungan yang betul — bukan sekadar jual."></div>
+    <div class="field"><label>Bio (cerita "Kenapa Saya")</label><textarea>Saya jadi ejen takaful sebab saya pernah tengok sendiri macam mana satu bil hospital boleh kacau satu keluarga. Bukan pasal duit je — pasal tekanan masa kita sepatutnya fokus pada yang sakit.</textarea></div>
+  </div>
+
+  <div class="card">
+    <h2>Artikel &amp; Isu Semasa</h2>
+    <p class="sub">Kandungan yang anda kongsi dengan prospek. Tambah, edit atau buang.</p>
+    <div class="article-list" id="artlist">
+      <div class="art-row"><span class="cat">Hibah</span><span class="t">Kenapa hibah penting untuk perancangan waris?</span><button class="del">Buang</button></div>
+      <div class="art-row"><span class="cat" style="background:#fbe9e1;color:#c96f4a">Edukasi</span><span class="t">5 salah faham biasa tentang takaful</span><button class="del">Buang</button></div>
+      <div class="art-row"><span class="cat" style="background:#e4edfd;color:#2563eb">Isu Semasa</span><span class="t">Kos hospital makin naik — apa maknanya?</span><button class="del">Buang</button></div>
+    </div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+      <div class="field"><label>Tajuk artikel baru</label><input id="art-title" placeholder="cth: Tips pilih pelan takaful untuk keluarga"></div>
+      <div class="row2">
+        <div class="field"><label>Kategori</label><select id="art-cat"><option>Hibah</option><option>Medik</option><option>Edukasi</option><option>Isu Semasa</option><option>Simpanan</option></select></div>
+        <div class="field"><label>&nbsp;</label><button class="btn primary" style="width:100%" onclick="tambah()">+ Tambah Artikel</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tetapan Laman</h2>
+    <p class="sub">Pautan &amp; paparan laman profil anda.</p>
+    <div class="field"><label>Link Laman Profil Anda</label><input value="https://wadadrxs02.github.io/lindung-diri/agent-profile.html" readonly><span class="hint">Ini link yang anda share kepada prospek.</span></div>
+  </div>
+</div>
+
+<script>
+function simpan(){ alert('Demo: perubahan tak disimpan (tiada backend). Di versi sebenar, ini akan update laman profil anda serta-merta.'); }
+function tambah(){
+  var t=document.getElementById('art-title').value.trim();
+  if(!t){ alert('Sila isi tajuk artikel.'); return; }
+  var cat=document.getElementById('art-cat').value;
+  var colors={'Hibah':'#eef4f1;#0e8a72','Medik':'#e8effe;#2563eb','Edukasi':'#fbe9e1;#c96f4a','Isu Semasa':'#e4edfd;#2563eb','Simpanan':'#f6ecd6;#b98a2f'};
+  var c=colors[cat]||'#eef4f1;#0e8a72'; var parts=c.split(';');
+  var row=document.createElement('div'); row.className='art-row';
+  row.innerHTML='<span class="cat" style="background:'+parts[0]+';color:'+parts[1]+'">'+cat+'</span><span class="t">'+t+'</span><button class="del">Buang</button>';
+  row.querySelector('.del').onclick=function(){ row.remove(); };
+  document.getElementById('artlist').appendChild(row);
+  document.getElementById('art-title').value='';
+  alert('Demo: artikel ditambah (tidak disimpan kekal).');
+}
+document.querySelectorAll('.art-row .del').forEach(function(b){ b.onclick=function(){ b.parentElement.remove(); }; });
+</script>
+</body>
+</html>

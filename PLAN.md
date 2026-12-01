@@ -1,51 +1,46 @@
-# AgentPilot CRM — Plan & Roadmap
+# Platform Profil Ejen — Plan & Roadmap
 
-## Visi
-Platform (SaaS) untuk ejen takaful urus **lead → klien → polisi → komisen** dalam satu dashboard.
-Masalah ejen: lead bersepah dalam WhatsApp/nota, follow-up lupa, renewal tak dikesan, komisen tak nampak.
-AgentPilot selesaikan semua tu — jadi ejen fokus jual, bukan urus admin.
+## Visi (DIPERBETULKAN — bukan CRM)
+Jual **"website profil" (landing page peribadi)** kepada ejen takaful.
+Setiap ejen dapat laman profil sendiri + boleh **login update sendiri** (minimal):
+- Kemas kini profil: foto, nama, kod ejen, WhatsApp, tagline, bio.
+- Tambah **artikel / isu semasa** (content) — biar prospek baca & percaya.
 
-## Target
-- Ejen takaful Malaysia (mulakan dengan ejen Takaful Ikhlas, kemudian semua ejen).
-- Yang buat lead gen sendiri (funnel, TikTok, FB ads) — sebab mereka paling perlukan follow-up sistematik.
+Produk = **laman profil ejen + editor ringkas** (macam website builder khas untuk ejen takaful).
 
-## Produk (MVP — v0.1 demo)
-| Modul | Fungsi |
+## Kenapa ejen nak bayar
+1. **Nampak profesional** — ada laman web sendiri (bukan sekadar WhatsApp).
+2. **Boleh update sendiri** — tak perlu bayar orang setiap kali nak tukar.
+3. **Kongsi content** — artikel/isu semasa bina kredibiliti & trust.
+4. **Lead form** — prospek isi borang terus masuk WhatsApp ejen.
+
+## Produk (MVP)
+| Bahagian | Fungsi |
 |---|---|
-| Dashboard | KPI (lead, follow-up, polisi, komisen), pipeline, reminder |
-| Leads | Track lead + sumber + status (baru → follow-up → quote → tutup) |
-| Klien | Senarai klien + polisi mereka |
-| Polisi | Status aktif/hampir matang/lapsed + tarikh renewal |
-| Komisen | Komisen bulanan + pecahan ikut produk |
-| Follow-up | Reminder tugas harian (WhatsApp/telefon) |
-
-## Nilai jualan (kenapa agent bayar)
-1. **Tak hilang lead** — auto reminder follow-up.
-2. **Renewal tak terlepas** — alert polisi hampir matang = komisen berulang.
-3. **Satu dashboard** — nampak prestasi + komisen sekelip mata.
-4. **Link funnel peribadi** — gabung dengan landing page (D-vibrant) yang dah siap.
+| Laman profil (agent-profile) | Hero + foto + salam, manfaat, cerita, artikel, lead form, FAQ, CTA |
+| Panel ejen (agent-admin) | Edit profil (foto/nama/kod/WA/bio) + urus artikel (tambah/edit/buang) |
 
 ## Business model (cadangan)
-- **Subscription bulanan per agent** — tiered:
-  - Starter RM29/bulan (sehingga 200 lead)
-  - Pro RM59/bulan (500 lead + report)
-  - Agency RM99/bulan (unlimited + multi-agent)
+- **Subscription bulanan per ejen**:
+  - Starter RM29/bulan (1 laman + 5 artikel)
+  - Pro RM59/bulan (artikel tanpa had + domain sendiri)
+  - Agency RM99/bulan (untuk team lead yang jual pada downline)
 - Free trial 14 hari.
 
 ## Tech stack
-- **Sekarang (v0.1):** demo statik HTML (untuk pitch).
-- **v1 (MVP):** Next.js + Supabase (auth + database) + WhatsApp API untuk auto follow-up.
-- **v2:** reporting lanjutan, automation, multi-agent/team.
+- **Sekarang (demo):** HTML statik (agent-profile.html + agent-admin.html).
+- **v1 (MVP):** backend ringkas — ejen login, simpan profil & artikel ke database, render laman profil per ejen (Next.js + Supabase disyorkan).
+- **v2:** domain sendiri per ejen, templat pilihan, analitik (berapa orang buka laman), WhatsApp automation.
 
 ## Roadmap
-1. ✅ v0.1 — demo dashboard statik (crm.html)
-2. v0.2 — polish UI + aliran lengkap (dah untuk pitch)
-3. v1 — MVP sebenar: login, database lead/klien/polisi/komisen
-4. v2 — WhatsApp auto follow-up + reminder push
-5. v3 — multi-agent, laporan, export
+1. ✅ Demo statik — laman profil + panel ejen (agent-profile.html + agent-admin.html)
+2. v0.2 — polish UI + aliran lengkap (dah boleh pitch)
+3. v1 — MVP sebenar: login ejen, simpan profil + artikel
+4. v2 — domain sendiri + templat + analitik
+5. v3 — multi-agent / team lead + white-label
 
 ## Next steps (untuk keputusan)
-- [ ] Sahkan nama produk (AgentPilot? atau nama lain)
-- [ ] Sahkan fokus MVP (lead-only vs full CRM)
+- [ ] Sahkan nama produk (cadangan: AgentSite / ProfilEjen / LamanEjen?)
 - [ ] Sahkan harga subscription
+- [ ] Sahkan adakah perlu "domain sendiri" (contoh murni.takaful.my) atau cukup subfolder?
 - [ ] Pilih stack v1 (Next.js + Supabase disyorkan)
