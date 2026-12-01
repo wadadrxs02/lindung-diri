@@ -2346,13 +2346,17 @@
       font-size: 14px;
     }
 
-    /* Reveal animation — subtle lift + fade */
+    /* Reveal animation — progressive enhancement (content visible by default; JS adds .is-hidden to animate) */
     .reveal {
-      opacity: 0;
-      transform: translateY(22px);
+      opacity: 1;
+      transform: none;
       transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--rd, 0s);
-      will-change: opacity, transform;
+    }
+
+    .reveal.is-hidden {
+      opacity: 0;
+      transform: translateY(22px);
     }
 
     .reveal.visible {
@@ -3640,13 +3644,14 @@ Pelan diminati: Medik &amp; hospital</p>
         }
       });
 
-      // 7. Scroll reveal (with subtle stagger inside grids)
+      // 7. Scroll reveal (progressive enhancement: JS hides then reveals on scroll)
       document.querySelectorAll(".bento-grid, .pkgs-grid, .articles-grid, .steps-grid, .values-stack").forEach((grid) => {
         grid.querySelectorAll(":scope > *").forEach((child, i) => {
           if (child.classList.contains("reveal")) child.style.setProperty("--rd", (i * 0.08) + "s");
         });
       });
       const reveals = document.querySelectorAll(".reveal");
+      reveals.forEach((el) => el.classList.add("is-hidden"));
       if ("IntersectionObserver" in window) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((entry) => {
@@ -3657,6 +3662,10 @@ Pelan diminati: Medik &amp; hospital</p>
           });
         }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
         reveals.forEach((el) => io.observe(el));
+        // Safety net: force-reveal anything still hidden after 2.5s
+        setTimeout(() => {
+          document.querySelectorAll(".reveal:not(.visible)").forEach((el) => el.classList.add("visible"));
+        }, 2500);
       } else {
         reveals.forEach((el) => el.classList.add("visible"));
       }
